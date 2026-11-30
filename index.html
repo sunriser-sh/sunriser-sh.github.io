@@ -78,6 +78,7 @@ breaks       kubernetes 1.32       removes an API you still use</div>
     <div class="setup-copy">
       <span class="label">Step 1</span>
       <h3 data-t="step1-title">Put sunriser in front of your agent's MCP servers and CLI tools</h3>
+      <p data-t="step1-result">Your agent works as before. Every call it makes now passes through sunriser first, and you can read back what it did.</p>
     </div>
     <div>
       <div class="tabs" role="tablist">
@@ -116,6 +117,7 @@ sunriser hook install <b>--agent pi</b></code></pre>
     <div class="setup-copy">
       <span class="label">Step 2</span>
       <h3 data-t="step2-title">Choose preset rules or custom rules</h3>
+      <p data-t="step2-result">Your agent can run without you watching each step. A call that breaks a rule never runs. The agent is told why and hands that step back to you.</p>
     </div>
     <div>
       <div class="tabs" role="tablist">

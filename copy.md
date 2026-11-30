@@ -49,6 +49,9 @@ Ask your agent anything…
 ## step1-title
 Put sunriser in front of your agent's MCP servers and CLI tools
 
+## step1-result (what the reader gets from this step)
+Your agent works as before. Every call it makes now passes through sunriser first, and you can read back what it did.
+
 ## adopt-1
 Claude Code, Cursor, Pi, Claude Desktop, Windsurf and VS Code.
 
@@ -66,6 +69,9 @@ The same for pi.
 
 ## step2-title
 Choose preset rules or custom rules
+
+## step2-result (what the reader gets from this step)
+Your agent can run without you watching each step. A call that breaks a rule never runs. The agent is told why and hands that step back to you.
 
 ## preset-1
 apply the ruleset
