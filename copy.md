@@ -85,10 +85,10 @@ Every line holds a hash of the line before. If anyone changes or deletes a line,
 # 3. How to start
 
 ## start
-Start in three commands
+Start in three steps
 
 ## start-sub (fits 60)
-Install it, guard your agent, then add your own rules.
+Install it, guard your agent, then pick how strict to be.
 
 ## step1
 Install
@@ -112,12 +112,27 @@ Find the MCP servers your agents already use.
 Put one behind sunriser.
 
 ## step3
-Add your own rules
+Pick a preset
 
 ## step3-text
-Block a shell command by pattern, or an MCP tool by name. `--why` is optional. The agent reads it when it is blocked.
+A preset sets ready-made rules on an MCP server, from `open` to `strict`. Most people start with `balanced`: deleting, secrets and access changes are blocked. Shell commands already got their starting list in step 2.
 
-## step3-check
+## step3-list
+See the presets and what each one blocks.
+
+## step3-set
+Start from balanced.
+
+## step3-get
+Check which tools each band covers on that server.
+
+## step4
+Add your own rules
+
+## step4-text
+Block one more shell command by pattern, or one MCP tool by name. Your rules sit on top of the preset and stay when you change it. `--why` is optional. The agent reads it when it is blocked.
+
+## step4-check
 See what ran, what was blocked, and what is still risky.
 
 # Know the limits

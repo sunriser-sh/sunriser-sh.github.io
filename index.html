@@ -112,7 +112,7 @@ git reset --hard*, kubectl delete *, terraform destroy*,
 
   <!-- 3. How to start -->
   <section id="start">
-    <h2><span data-t="start">Start in three commands</span><br><span class="dim" data-t="start-sub">Install it, guard your agent, then add your own rules.</span></h2>
+    <h2><span data-t="start">Start in three steps</span><br><span class="dim" data-t="start-sub">Install it, guard your agent, then pick how strict to be.</span></h2>
   </section>
 
   <div class="setup">
@@ -157,14 +157,31 @@ sunriser mcp adopt <b>github</b></code></pre>
   <div class="setup">
     <div class="setup-copy">
       <span class="label">Step 3</span>
-      <h3 data-t="step3">Add your own rules</h3>
-      <p data-t="step3-text">Block a shell command by pattern, or an MCP tool by name. <code>--why</code> is optional. The agent reads it when it is blocked.</p>
+      <h3 data-t="step3">Pick a preset</h3>
+      <p data-t="step3-text">A preset sets ready-made rules on an MCP server, from <code>open</code> to <code>strict</code>. Most people start with <code>balanced</code>: deleting, secrets and access changes are blocked. Shell commands already got their starting list in step 2.</p>
+    </div>
+    <div class="panel">
+      <header><span>Terminal</span><button class="copy">Copy</button></header>
+<pre><code><s># <span data-t="step3-list">See the presets and what each one blocks.</span></s>
+sunriser preset list
+<s># <span data-t="step3-set">Start from balanced.</span></s>
+sunriser preset set github <b>balanced</b>
+<s># <span data-t="step3-get">Check which tools each band covers on that server.</span></s>
+sunriser preset get github</code></pre>
+    </div>
+  </div>
+
+  <div class="setup">
+    <div class="setup-copy">
+      <span class="label">Step 4 · Optional</span>
+      <h3 data-t="step4">Add your own rules</h3>
+      <p data-t="step4-text">Block one more shell command by pattern, or one MCP tool by name. Your rules sit on top of the preset and stay when you change it. <code>--why</code> is optional. The agent reads it when it is blocked.</p>
     </div>
     <div class="panel">
       <header><span>Terminal</span><button class="copy">Copy</button></header>
 <pre><code>sunriser rule add bash 'gh pr merge*' --why 'merges need a human'
 sunriser rule add github merge_pull_request
-<s># <span data-t="step3-check">See what ran, what was blocked, and what is still risky.</span></s>
+<s># <span data-t="step4-check">See what ran, what was blocked, and what is still risky.</span></s>
 sunriser status</code></pre>
     </div>
   </div>
