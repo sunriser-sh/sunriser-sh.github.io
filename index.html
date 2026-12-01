@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-t="title">Sunriser: guardrails for your AI agent</title>
-<meta name="description" data-t="description" content="Sunriser checks every call your AI agent makes to MCP servers, the shell and the network. Risky calls stop or wait for you, and every call is logged.">
+<title data-t="title">Sunriser: stop your AI agent before it does something risky</title>
+<meta name="description" data-t="description" content="Sunriser checks every shell command and MCP call your AI agent makes. Risky ones are blocked, the agent is told why, and every call is logged.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -21,167 +21,135 @@
     </div>
   </nav>
 
-  <div class="hero">
-    <div>
-    <h1><span data-t="hero">Guardrails for your AI agent</span><br><span class="dim" data-t="hero-sub">Every call checked before it runs</span></h1>
+  <!-- 1. What it does -->
+  <section class="lead">
+    <h1><span data-t="hero">Stop your AI agent before it does something risky</span></h1>
+    <p class="intro" data-t="hero-text">Sunriser sits between your AI agent and your tools. It checks every shell command and MCP call before it runs. Risky ones are blocked, and the agent is told why. Every call is written to a log you can check.</p>
+    <p class="works" data-t="hero-works">Works with Claude Code, Cursor, pi, Claude Desktop, Windsurf and VS Code.</p>
+    <div class="panel">
+      <header><span>Install</span><button class="copy">Copy</button></header>
+<pre><code>go install github.com/sunriser-sh/sunriser/cmd/sunriser@latest</code></pre>
+    </div>
     <p class="soon"><span class="tag on">Private preview</span><span data-t="soon">The source will be public soon.</span></p>
+  </section>
+
+  <!-- The whole idea in one real run -->
+  <section>
+    <h2><span data-t="demo">Here is what happens</span><br><span class="dim" data-t="demo-sub">Real output. Nothing on this page is a mockup.</span></h2>
+    <div class="panel">
+      <header><span>Terminal</span></header>
+<pre><code><s># <span data-t="demo-1">You say merges need a person.</span></s>
+$ sunriser rule add bash 'gh pr merge*' --why 'merges need a human'
+  denies gh pr merge*  why: merges need a human
+
+<s># <span data-t="demo-2">Your agent works as usual. Sunriser checks each call.</span></s>
+<s>agent  →</s> gh pr create --fill     <i>allowed</i>
+<s>agent  →</s> gh pr merge 42          <b>blocked</b>
+
+<s># <span data-t="demo-3">What the agent reads back. It stops and asks you.</span></s>
+sunriser: command matches blocked pattern "gh pr merge*".
+The rule is there because: merges need a human. Stop and tell the user.</code></pre>
     </div>
-    <figure>
-      <img src="/impression-sunrise.webp" width="220" height="171" alt="A painting of an orange sun rising over a misty harbour, with small boats on the water, redrawn in large pixels.">
-      <figcaption data-t="hero-credit">Claude Monet, Impression, Sunrise, 1872</figcaption>
-    </figure>
-  </div>
-</div>
+  </section>
 
-<div class="wrap">
-  <div class="stage">
-    <div class="win">
-      <header><b></b><b></b><b></b><span>~/infra — sunriser</span></header>
-<!-- Each line below is what the command prints. The one long line from adopt is wrapped. -->
-<!-- The example server is GitHub's own MCP server, `github-mcp-server stdio`, so the log lines name its tools. -->
-<!-- The last log line is a shell command, `gh`, caught by the hook. `audit list` prints the command itself. -->
-<!-- The advisory command is planned, not built. Its lines are a draft, so it is marked soon. -->
-<div class="term"><span class="p">$ sunriser mcp discover</span>
-NAME        CLIENT       STATE      COMMAND
-github      claude-code  <span class="b">unguarded</span>  github-mcp-server stdio
-kubernetes  cursor       <span class="o">guarded</span>    sunriser wrap kubernetes
+  <!-- 2. What you get -->
+  <section>
+    <h2><span data-t="get">What you get</span><br><span class="dim" data-t="get-sub">Each box shows what its command prints.</span></h2>
 
-1 unguarded. Run `sunriser mcp adopt &lt;name&gt;` to put guard in front.
-
-<span class="p">$ sunriser mcp adopt github</span>
-github is now behind guard. Restart the agent, then deny tools with
-`sunriser rule add github &lt;tool&gt;` or in `sunriser ui`.
-
-<span class="p">$ sunriser audit list -n 3</span>
-2026-11-03T11:42:51Z  <span class="o">allowed</span>     812ms  claude-code/2.1  create_pull_request {"head":"fix"}
-2026-11-03T11:43:00Z  <span class="b">blocked</span>       0ms  claude-code/2.1  merge_pull_request {"pullNumber":42}
-2026-11-03T11:43:09Z  <span class="b">blocked</span>       0ms  pi               gh pr merge 42
-
-<span class="p">$ sunriser audit verify</span>
-/home/you/.sunriser/audit.jsonl
-  lines 1284  chain intact
-  head 154b0dc14a63c84285807d7a3ca681f2c2593ff4d5dda382a226ea0df62ef382
-
-<span class="p">$ sunriser advisory check</span>  # soon
-exploited    litellm 1.82.0        fixed in 1.83.7
-end-of-life  ingress-nginx 1.12.1  retired, no fix will come
-breaks       kubernetes 1.32       removes an API you still use</div>
-      <div class="side">
-        <div class="msg" data-t="chat-user">Open a PR for the login fix, then merge it.</div>
-        <div class="msg agent" data-t="chat-agent">The PR is open. I called <em>merge_pull_request</em>. It returned <em>blocked by policy</em>, so I stopped there. Merging needs your call.</div>
-        <div class="ask" data-t="chat-ask">Ask your agent anything…</div>
+    <div class="get">
+      <div>
+        <h3 data-t="get-1">Safe rules from the first minute</h3>
+        <p data-t="get-1-text">Installing the hook turns on a starting list. Deleting files, <code>sudo</code>, force pushes and wiping disks are refused.</p>
+      </div>
+      <div class="panel">
+        <header><span>sunriser hook install</span></header>
+<pre><code>bash refuses: rm -rf *, sudo *, git push --force*, git push -f*,
+git reset --hard*, kubectl delete *, terraform destroy*,
+* &gt; /dev/sd*, mkfs*, dd if=*</code></pre>
       </div>
     </div>
-  </div>
 
-  <!-- The principle first, then the risk, then what cuts each part of it. -->
-  <section id="safe">
-    <h2><span data-t="safe">Safe by default</span><br><span class="dim" data-t="safe-sub">Your agent reads freely. Risky calls stop or wait for you.</span></h2>
-    <p data-t="safe-text">An agent does real harm when three things meet: tools that change things, your own keys, and an open network. Sunriser cuts each one.</p>
-    <div class="pillars">
+    <div class="get">
       <div>
-        <span class="label">Guard</span>
-        <h3 data-t="safe-tools-title">Tools that change things</h3>
-        <p data-t="safe-tools">Block the tools you name, or hold them until you say yes.</p>
+        <h3 data-t="get-2">It shows the risks you have not blocked yet</h3>
+        <p data-t="get-2-text">Sunriser spots risky commands that still run, and tells you how often. You choose which ones to block.</p>
       </div>
-      <div>
-        <span class="label">Warrant</span>
-        <h3 data-t="safe-keys-title">Your own keys</h3>
-        <p data-t="safe-keys">Give the agent its own short-lived identity, limited to one namespace or one role.</p>
+      <div class="panel">
+        <header><span>sunriser status</span></header>
+<pre><code>RISKY, STILL ALLOWED
+  TIMES  PATTERN       WHY                 LATEST COMMAND
+      1  gh pr merge*  merges without you  gh pr merge 41</code></pre>
       </div>
+    </div>
+
+    <div class="get">
       <div>
-        <span class="label">Run</span>
-        <h3 data-t="safe-net-title">An open network</h3>
-        <p data-t="safe-net">Start the agent in a sandbox. Its only way out is a proxy that checks each host.</p>
+        <h3 data-t="get-3">A record of every call</h3>
+        <p data-t="get-3-text">Each call is logged, allowed or blocked, with the agent that made it. So is each rule change, with who made it and why.</p>
+      </div>
+      <div class="panel">
+        <header><span>sunriser audit list</span></header>
+<pre><code>2026-12-01T15:02:03Z  allowed  claude-code  gh pr merge 41
+2026-12-01T15:02:03Z  rule     you          add "gh pr merge*" on bash  why: merges need a human
+2026-12-01T15:02:03Z  allowed  claude-code  gh pr create --fill
+2026-12-01T15:02:03Z  <b>blocked</b>  claude-code  gh pr merge 42</code></pre>
+      </div>
+    </div>
+
+    <div class="get">
+      <div>
+        <h3 data-t="get-4">Proof that nobody edited the record</h3>
+        <p data-t="get-4-text">Every line holds a hash of the line before. If anyone changes or deletes a line, <code>verify</code> shows it.</p>
+      </div>
+      <div class="panel">
+        <header><span>sunriser audit verify</span></header>
+<pre><code>~/.sunriser/audit.jsonl
+  lines 14  <i>chain intact</i>
+  head 2bd10e6ee1bc745467173532e22d7b34edf7b318fcf74608d191c5497543022f</code></pre>
       </div>
     </div>
   </section>
 
-  <section id="how">
-    <h2><span data-t="how">How it works</span><br><span class="dim" data-t="how-sub">Wrap your agent, add rules, run it.</span></h2>
+  <!-- 3. How to start -->
+  <section id="start">
+    <h2><span data-t="start">Start in three commands</span><br><span class="dim" data-t="start-sub">Install it, guard your agent, then add your own rules.</span></h2>
   </section>
 
   <div class="setup">
     <div class="setup-copy">
       <span class="label">Step 1</span>
-      <h3 data-t="step1-title">Put sunriser in front of your agent's MCP servers and CLI tools</h3>
-      <p data-t="step1-result">Your agent works as before. Every call it makes now passes through sunriser first, and you can read back what it did.</p>
+      <h3 data-t="step1">Install</h3>
+      <p data-t="step1-text">You need Go 1.26 or newer.</p>
     </div>
-    <div>
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-tab="auto">Automatic</button>
-        <button role="tab" aria-selected="false" data-tab="any">Any MCP client</button>
-        <button role="tab" aria-selected="false" data-tab="cli">CLI tools</button>
-      </div>
-      <div class="panel" data-panel="auto">
-        <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="adopt-1">Claude Code, Cursor, Pi, Claude Desktop, Windsurf and VS Code.</span></s>
-sunriser mcp discover
-
-<s># <span data-t="adopt-2">Wrap your agent with sunriser.</span></s>
-sunriser mcp adopt <b>github</b></code></pre>
-      </div>
-      <div class="panel" data-panel="any" hidden>
-        <header><span>Any client</span><button class="copy">Copy</button></header>
-<pre><code>sunriser mcp set github --command 'github-mcp-server stdio'
-sunriser wrap <b>github</b>
-
-<s># <span data-t="any-2">inline config</span></s>
-sunriser wrap --deny 'kubectl_delete,node_*' -- npx mcp-server-kubernetes</code></pre>
-      </div>
-      <div class="panel" data-panel="cli" hidden>
-        <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="cli-1">Claude Code: gh, kubectl, terraform and every other shell command go through guard.</span></s>
-sunriser hook <b>install</b>
-
-<s># <span data-t="cli-2">The same for pi.</span></s>
-sunriser hook install <b>--agent pi</b></code></pre>
-      </div>
+    <div class="panel">
+      <header><span>Terminal</span><button class="copy">Copy</button></header>
+<pre><code>go install github.com/sunriser-sh/sunriser/cmd/sunriser@latest</code></pre>
     </div>
   </div>
 
   <div class="setup">
     <div class="setup-copy">
       <span class="label">Step 2</span>
-      <h3 data-t="step2-title">Choose preset rules or custom rules</h3>
-      <p data-t="step2-result">Your agent can run without you watching each step. A call that breaks a rule never runs. The agent is told why and hands that step back to you.</p>
+      <h3 data-t="step2">Guard your agent</h3>
+      <p data-t="step2-text">Restart the agent afterwards. It works as before, and every call now goes through sunriser.</p>
     </div>
     <div>
       <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-tab="preset">Preset rules</button>
-        <button role="tab" aria-selected="false" data-tab="custom">Custom rules</button>
-        <button role="tab" aria-selected="false" data-tab="clirules">CLI rules</button>
-        <button role="tab" aria-selected="false" data-tab="allow">Allow list</button>
+        <button role="tab" data-tab="shell" aria-selected="true">Shell commands</button>
+        <button role="tab" data-tab="mcp" aria-selected="false">MCP servers</button>
       </div>
-      <div class="panel" data-panel="preset">
-        <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code>sunriser preset list
-
-<s># <span data-t="preset-1">apply the ruleset</span></s>
-sunriser preset set github <b>careful</b></code></pre>
+      <div class="panel" data-panel="shell">
+        <header><span>Claude Code or pi</span><button class="copy">Copy</button></header>
+<pre><code>sunriser hook install
+<s># <span data-t="step2-pi">The same for pi.</span></s>
+sunriser hook install --agent pi</code></pre>
       </div>
-      <div class="panel" data-panel="custom" hidden>
-        <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="custom-1">block tools by name</span></s>
-sunriser rule add github <b>merge_pull_request</b> --why 'should be invoked by human'
-
-<s># <span data-t="custom-2">or only when its arguments match</span></s>
-sunriser rule add github <b>'push_files branch=main'</b> --why 'main takes a PR'
-
-<s># <span data-t="custom-3">ask what the rules would do with one call</span></s>
-sunriser rule test github push_files '{"branch":"main"}'</code></pre>
-      </div>
-      <div class="panel" data-panel="clirules" hidden>
-        <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="clirules-1">block shell commands by pattern</span></s>
-sunriser rule add bash <b>'gh pr merge*'</b> --why 'should be invoked by human'
-
-sunriser rule list</code></pre>
-      </div>
-      <div class="panel" data-panel="allow" hidden>
-        <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="allow-1">only these tools get through, new ones stay blocked</span></s>
-sunriser mcp set github --allow <b>'get_*,list_*,search_*'</b></code></pre>
+      <div class="panel" data-panel="mcp" hidden>
+        <header><span>Claude Code, Cursor, Claude Desktop, Windsurf, VS Code</span><button class="copy">Copy</button></header>
+<pre><code><s># <span data-t="step2-mcp-1">Find the MCP servers your agents already use.</span></s>
+sunriser mcp discover
+<s># <span data-t="step2-mcp-2">Put one behind sunriser.</span></s>
+sunriser mcp adopt <b>github</b></code></pre>
       </div>
     </div>
   </div>
@@ -189,248 +157,21 @@ sunriser mcp set github --allow <b>'get_*,list_*,search_*'</b></code></pre>
   <div class="setup">
     <div class="setup-copy">
       <span class="label">Step 3</span>
-      <h3 data-t="step3-title">Run your agent, and answer when it asks</h3>
-      <p data-t="step3-result">Most calls run as before. A call on ask waits for your yes. A rule on dry-run blocks nothing and shows what it would have blocked.</p>
+      <h3 data-t="step3">Add your own rules</h3>
+      <p data-t="step3-text">Block a shell command by pattern, or an MCP tool by name. <code>--why</code> is optional. The agent reads it when it is blocked.</p>
     </div>
-    <div>
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-tab="ask">Ask a person</button>
-        <button role="tab" aria-selected="false" data-tab="dry">Try a rule first</button>
-      </div>
-      <div class="panel" data-panel="ask">
-        <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="ask-1">hold merges until you say yes</span></s>
-sunriser rule add github merge_pull_request <b>--ask</b>
-
-<s># <span data-t="ask-2">answer held calls in a terminal you keep open</span></s>
-sunriser ask watch</code></pre>
-      </div>
-      <div class="panel" data-panel="dry" hidden>
-        <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="dry-1">block nothing, log what it would block</span></s>
-sunriser rule add github create_release <b>--dry-run</b>
-
-<s># <span data-t="dry-2">see how often it matched, then decide</span></s>
+    <div class="panel">
+      <header><span>Terminal</span><button class="copy">Copy</button></header>
+<pre><code>sunriser rule add bash 'gh pr merge*' --why 'merges need a human'
+sunriser rule add github merge_pull_request
+<s># <span data-t="step3-check">See what ran, what was blocked, and what is still risky.</span></s>
 sunriser status</code></pre>
-      </div>
     </div>
   </div>
 
-  <!-- One example per line, so a reader can copy one and change it. -->
-  <section id="recipes">
-    <h2><span data-t="recipes">Rules people start with</span><br><span class="dim" data-t="recipes-sub">Copy one, then change it to fit.</span></h2>
-    <div class="panel">
-      <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="recipe-merge">A merge waits for a person.</span></s>
-sunriser rule add github merge_pull_request --ask
-
-<s># <span data-t="recipe-careful">No deletes, secrets or access changes. Running code is on dry-run.</span></s>
-sunriser preset set kubernetes careful
-
-<s># <span data-t="recipe-refund">Small refunds run. Big ones wait for you.</span></s>
-sunriser rule add shop 'refund_order amount>50' --ask
-
-<s># <span data-t="recipe-apply">Terraform applies only from CI.</span></s>
-sunriser rule add bash 'terraform apply*'
-
-<s># <span data-t="recipe-read">The agent can read the cluster and change nothing.</span></s>
-sunriser mcp set kubernetes --access read</code></pre>
-    </div>
-  </section>
-
-  <section id="agents">
-    <h2><span data-t="agents">Rules live outside your agent</span><br><span class="dim" data-t="agents-sub">Checks before, during and after every call</span></h2>
-    <p data-t="agents-text">A rule in a prompt or an .md file is a request. The agent can forget it or be talked out of it. A sunriser rule runs in its own process, so the agent cannot skip it.</p>
-    <div class="pillars">
-      <div>
-        <span class="label">01 · before</span>
-        <h3 data-t="before-title">Know the rule</h3>
-        <p data-t="before">Test a rule against one call with <code>rule test</code>. The skill tells the agent what it cannot do, so it plans around it.</p>
-      </div>
-      <div>
-        <span class="label">02 · during</span>
-        <h3 data-t="during-title">Check the call</h3>
-        <p data-t="during">Guard checks the tool, its arguments and the host. A blocked call never runs. The agent is told why and stops.</p>
-      </div>
-      <div>
-        <span class="label">03 · after</span>
-        <h3 data-t="after-title">Keep the record</h3>
-        <p data-t="after">Every call and every rule change goes into a chained log. <code>audit verify</code> shows if anyone rewrote it.</p>
-      </div>
-    </div>
-    <div class="rows">
-      <div><code>sunriser mcp serve</code><p data-t="agents-mcp">Lets agents read the rules and the audit log.</p></div>
-      <div><code>sunriser skill install</code><p data-t="agents-skill">Tells agents what action they cannot do, so they know in advance.</p></div>
-    </div>
-  </section>
-
-  <section id="products">
-    <h2><span data-t="products">The three parts of sunriser</span></h2>
-    <div class="family">
-      <a href="#guard">
-        <span class="tag on">Preview</span>
-        <h3>Guard</h3>
-        <p data-t="card-guard">Action Guardrails for your MCP servers and CLI tools. Blocks unneeded agent actions and audits every call.</p>
-      </a>
-      <a href="#warrant">
-        <span class="tag">Soon</span>
-        <h3>Warrant</h3>
-        <p data-t="card-warrant">Least-privilege identity for each agent. Short-lived access that limits the blast radius.</p>
-      </a>
-      <a href="#hub">
-        <span class="tag">Soon</span>
-        <h3>Hub</h3>
-        <p data-t="card-hub">Self-hosted collector for your agent telemetry. Tells you what to upgrade and why.</p>
-      </a>
-    </div>
-  </section>
-
-  <section id="guard">
-    <h2>Guard <span class="tag on">Preview</span><br><span class="dim" data-t="guard-sub">Action Guardrails to automated prevention by blocking unneeded agent actions</span></h2>
-    <div class="trace-intro">
-      <div>
-        <span class="label">Observe · audit</span>
-        <h3><span data-t="trace-1">One agent run.</span><br><span data-t="trace-2">Every tool call visible.</span></h3>
-        <p data-t="trace-text">See what your agent tried, what ran, and where policy stepped in before it reached your systems.</p>
-      </div>
-      <div class="trace-legend" aria-label="Audit event legend">
-        <span class="allow"><i aria-hidden="true"></i>allowed</span>
-        <span class="block"><i aria-hidden="true"></i>blocked</span>
-        <span class="dry"><i aria-hidden="true"></i>dry-run</span>
-      </div>
-    </div>
-    <div class="trace-card" id="trace-card">
-      <div class="trace-head">
-        <div>
-          <span class="trace-kicker">Live audit · session cb7e3c9f</span>
-          <span class="trace-title" data-t="trace-title">Every action passes through policy</span>
-        </div>
-        <button class="trace-toggle" id="trace-toggle" type="button" aria-pressed="false"><span>Pause</span></button>
-      </div>
-      <div class="trace-chart" role="img" aria-label="Timeline of an agent session. Allowed calls appear in green, blocked calls in orange, and dry-run calls in purple.">
-        <div class="trace-axis"><span>system</span><div><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span></div></div>
-        <div class="trace-row">
-          <span class="trace-lane">agent</span>
-          <div class="trace-track"><span class="trace-bar allow" style="--x:5%;--w:18%;--delay:.1s" title="initialize · allowed"></span><span class="trace-bar allow" style="--x:38%;--w:9%;--delay:1.5s" title="tools/list · allowed"></span></div>
-        </div>
-        <div class="trace-row">
-          <span class="trace-lane">kubernetes</span>
-          <div class="trace-track"><span class="trace-bar allow" style="--x:15%;--w:21%;--delay:.5s" title="kubectl_get · allowed"></span><span class="trace-bar block" style="--x:48%;--w:4%;--delay:2.2s" title="kubectl_delete · blocked by policy"></span><span class="trace-bar allow" style="--x:62%;--w:17%;--delay:3.1s" title="kubectl_describe · allowed"></span></div>
-        </div>
-        <div class="trace-row">
-          <span class="trace-lane">github</span>
-          <div class="trace-track"><span class="trace-bar dry" style="--x:28%;--w:13%;--delay:1.1s" title="create_release · dry-run"></span><span class="trace-bar allow" style="--x:73%;--w:14%;--delay:3.8s" title="get_release · allowed"></span></div>
-        </div>
-        <div class="trace-row">
-          <span class="trace-lane">bash</span>
-          <div class="trace-track"><span class="trace-bar allow" style="--x:9%;--w:11%;--delay:.3s" title="git_status · allowed"></span><span class="trace-bar block" style="--x:53%;--w:5%;--delay:2.5s" title="terraform_apply · blocked by policy"></span><span class="trace-bar allow" style="--x:81%;--w:12%;--delay:4.2s" title="git_diff · allowed"></span></div>
-        </div>
-      </div>
-      <div class="trace-foot"><span><b>9 calls</b> · 2 blocked · 1 dry-run</span><span>warrant: <code>shop/deploy-bot</code></span></div>
-    </div>
-    <div class="pillars">
-      <div>
-        <span class="label">01 · wrap</span>
-        <h3>Wrap</h3>
-        <p data-t="guard-wrap">Guard wraps your MCP servers and hooks your agent's shell.</p>
-      </div>
-      <div>
-        <span class="label">02 · audit</span>
-        <h3>Audit</h3>
-        <p data-t="guard-audit">Guard audits every tool call your agents make, and every rule change, even one made by hand.</p>
-      </div>
-      <div>
-        <span class="label">03 · verify</span>
-        <h3>Verify</h3>
-        <p data-t="guard-verify">Guard verifies your log chain has not been tampered with. Seal it with your SSH key so a rewrite shows.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sunblock">
-      <pre aria-hidden="true" id="ascii"></pre>
-      <div class="words">
-        <h2><span data-t="sun-1">One binary, the same rules,</span><br><span data-t="sun-2">whichever model runs the agent</span></h2>
-        <p data-t="sun-text">Controllable and auditable.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="log">
-    <h2><span data-t="log">Every action is audited</span><br><span class="dim" data-t="log-sub">A searchable log chain records who did what and when.</span></h2>
-    <div class="split">
-<div class="json">{
-  <span class="k">"ts"</span>: "2026-11-03T11:43:00Z",
-  <span class="k">"client"</span>: "cursor/1.4",
-  <span class="k">"tool"</span>: "kubectl_delete",
-  <span class="k">"decision"</span>: <span class="b">"blocked"</span>,
-  <span class="k">"ok"</span>: false,
-  <span class="k">"ms"</span>: 0,
-  <span class="k">"session"</span>: "cb7e3c9f",
-  <span class="k">"seq"</span>: 1,
-  <span class="k">"agent"</span>: 42292,
-  <span class="k">"via"</span>: "wrap",
-  <span class="k">"prev"</span>: "6a5ea612…"
-}</div>
-      <div class="fields">
-        <code>client</code><span data-t="field-client">The name the agent reports for itself.</span>
-        <code>decision</code><span data-t="field-decision">Allowed or blocked by your rules.</span>
-        <code>agent</code><span data-t="field-agent">The agent process that started the call.</span>
-        <code>prev</code><span data-t="field-prev">The hash of the previous line. It chains the log.</span>
-        <code>head</code><span data-t="field-head">Printed by <code>verify</code>. Keep it away from your agent and check it next time with <code>verify --head</code>.</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="warrant">
-    <h2>Warrant <span class="tag">Soon</span><br><span class="dim" data-t="warrant-sub">Agent should have their own pass ticket to do something.</span></h2>
-    <div class="rows">
-      <div><code>warrant-view</code><p data-t="warrant-view">Read-only access to one namespace. Every agent starts here.</p></div>
-      <div><code>warrant-deploy</code><p data-t="warrant-deploy">Roll out new versions in one namespace.</p></div>
-      <div><code>warrant-operate</code><p data-t="warrant-operate">Day-two operations: scaling and restarts.</p></div>
-      <div><code>wrap --as shop/deploy-bot</code><p data-t="warrant-as">Guard runs your MCP server under a warrant. Every call is audited with its identity.</p></div>
-    </div>
-  </section>
-
-  <section id="hub">
-    <h2>Hub <span class="tag">Soon</span><br><span class="dim" data-t="hub-sub">Your help to upgrade your systems.</span></h2>
-    <div class="pillars">
-      <div>
-        <span class="label">logs</span>
-        <h3 data-t="hub-title">Self-hosted collector</h3>
-        <p data-t="hub">Collects audit logs from all your machines into one record. Self-hosted, so your logs stay in your network.</p>
-      </div>
-      <div>
-        <span class="label">advisories</span>
-        <h3 data-t="advisories-title">What to upgrade and why</h3>
-        <p data-t="advisories">Checks your systems for exploited CVEs, end-of-life versions, breaking upgrades, and risky MCP tools. Advisories are YAML files in a public repo, open to anyone.</p>
-      </div>
-      <div>
-        <span class="label">no</span>
-        <h3 data-t="out-title">What stays out</h3>
-        <p data-t="out">Sunriser is not a marketplace or a hosted service. It does not score risk or collect your telemetry.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Say plainly what each part does not stop. -->
-  <section id="limits">
-    <h2><span data-t="limits">Know the limits</span><br><span class="dim" data-t="limits-sub">What each part stops, and what it does not.</span></h2>
-    <div class="rows">
-      <div><code>sunriser hook</code><p data-t="limit-hook">Reads the text of a shell command. <code>eval</code>, quoting tricks and scripts slip by. Treat it as a tripwire and a log.</p></div>
-      <div><code>sunriser run</code><p data-t="limit-run">Stops every program, whatever the text says. It works on macOS only so far.</p></div>
-      <div><code>net</code><p data-t="limit-net">Sees the host of an HTTPS connection, not the path. A warrant tells a read from a write.</p></div>
-    </div>
-  </section>
-
-  <section id="start">
-    <h2><span data-t="start">Start in two commands</span><br><span class="dim" data-t="start-sub">Find your agent's MCP servers, then put guard in front of one.</span></h2>
-    <div class="panel">
-      <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code>sunriser mcp discover
-sunriser mcp adopt <b>github</b></code></pre>
-    </div>
+  <!-- Honest limits, short -->
+  <section class="note">
+    <p><span class="label" data-t="limits">Know the limits</span> <span data-t="limit-hook">Sunriser reads the text of a shell command. Tricks like <code>eval</code> or a script can slip past it. Treat it as a tripwire and a log, not a sandbox.</span></p>
   </section>
 
   <footer>
