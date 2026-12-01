@@ -343,24 +343,24 @@ Start in two commands
 ## start-sub (fits 60)
 Find your agent's MCP servers, then put guard in front of one.
 
-# Nightstar page
+# Staryard page
 
-## title-nightstar
-Nightstar: ship your apps on any Kubernetes cluster
+## title-staryard
+Staryard: ship your apps on any Kubernetes cluster
 
-## description-nightstar
+## description-staryard
 PaaS solution for Kubernetes
 
-## nightstar-sub (fits 60)
+## staryard-sub (fits 60)
 PaaS solution for Kubernetes
 
-## nightstar-deploy
+## staryard-deploy
 Ship your app to your Kubernetes cluster without a Dockerfile or YAML.
 
-## nightstar-scale
+## staryard-scale
 Scale each process of your app.
 
-## nightstar-logs
+## staryard-logs
 Monitor your app with logs and incidents.
 
 ## ns-step1-title
@@ -379,7 +379,7 @@ DigitalOcean, AWS, GCP, Azure, Linode, Hetzner and more.
 Create an API token in your DigitalOcean account first.
 
 ## ns-cluster-2
-Creates the cluster and installs nightstar on it.
+Creates the cluster and installs staryard on it.
 
 ## ns-step3-title
 Deploy your first app

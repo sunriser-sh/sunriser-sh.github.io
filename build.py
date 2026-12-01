@@ -48,8 +48,8 @@ def text(key):
 # ponytail: a regex, not an HTML parser. A data-t element must not hold
 # another element of its own tag. Use a real parser if that ever gets in the way.
 slot = re.compile(r'(<(\w+)\b[^>]*\bdata-t="([\w-]+)"[^>]*>)(.*?)(</\2>)', re.S)
-# One page per product: Sunriser at the root, then Nightstar. All take their text from copy.md.
-pages = ["index.html", "nightstar/index.html"]
+# One page per product: Sunriser at the root, then Staryard. All take their text from copy.md.
+pages = ["index.html", "staryard/index.html"]
 outs = {}
 for name in pages:
     out = slot.sub(lambda m: m[1] + render(text(m[3])) + m[5], (here / name).read_text())

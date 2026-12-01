@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-t="title-nightstar">Nightstar: ship your apps on any Kubernetes cluster</title>
-<meta name="description" data-t="description-nightstar" content="PaaS solution for Kubernetes">
+<title data-t="title-staryard">Staryard: ship your apps on any Kubernetes cluster</title>
+<meta name="description" data-t="description-staryard" content="PaaS solution for Kubernetes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -17,16 +17,16 @@
     <a class="logo" href="/"><i></i>sunriser</a>
     <div class="links">
       <a href="/">Sunriser</a>
-      <a href="/nightstar/" aria-current="page">Nightstar</a>
+      <a href="/staryard/" aria-current="page">Staryard</a>
     </div>
   </nav>
 
-  <section class="lead" id="nightstar">
-    <h1>Nightstar <span class="tag">Soon</span><br><span class="dim" data-t="nightstar-sub">PaaS solution for Kubernetes</span></h1>
+  <section class="lead" id="staryard">
+    <h1>Staryard <span class="tag">Soon</span><br><span class="dim" data-t="staryard-sub">PaaS solution for Kubernetes</span></h1>
     <div class="rows">
-      <div><code>nightstar deploy</code><p data-t="nightstar-deploy">Ship your app to your Kubernetes cluster without a Dockerfile or YAML.</p></div>
-      <div><code>nightstar process scale web=3</code><p data-t="nightstar-scale">Scale each process of your app.</p></div>
-      <div><code>nightstar logs</code><p data-t="nightstar-logs">Monitor your app with logs and incidents.</p></div>
+      <div><code>staryard deploy</code><p data-t="staryard-deploy">Ship your app to your Kubernetes cluster without a Dockerfile or YAML.</p></div>
+      <div><code>staryard process scale web=3</code><p data-t="staryard-scale">Scale each process of your app.</p></div>
+      <div><code>staryard logs</code><p data-t="staryard-logs">Monitor your app with logs and incidents.</p></div>
     </div>
   </section>
 
@@ -39,7 +39,7 @@
     <div>
       <div class="panel">
         <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code>curl -fsSL https://get.nightstar.sh | sh</code></pre>
+<pre><code>curl -fsSL https://get.staryard.sh | sh</code></pre>
       </div>
     </div>
   </div>
@@ -56,8 +56,8 @@
 <pre><code><s># <span data-t="ns-cluster-1">Create an API token in your DigitalOcean account first.</span></s>
 export DIGITALOCEAN_TOKEN=...
 
-<s># <span data-t="ns-cluster-2">Creates the cluster and installs nightstar on it.</span></s>
-nightstar cluster create prod <b>--provider digitalocean</b></code></pre>
+<s># <span data-t="ns-cluster-2">Creates the cluster and installs staryard on it.</span></s>
+staryard cluster create prod <b>--provider digitalocean</b></code></pre>
       </div>
     </div>
   </div>
@@ -71,13 +71,13 @@ nightstar cluster create prod <b>--provider digitalocean</b></code></pre>
       <div class="panel">
         <header><span>Terminal</span><button class="copy">Copy</button></header>
 <pre><code><s># <span data-t="ns-deploy-1">In any app folder with a Procfile. Detects the stack and writes the config.</span></s>
-nightstar init
+staryard init
 
 <s># <span data-t="ns-deploy-2">Builds your app and deploys it to the cluster you just made.</span></s>
-nightstar deploy
+staryard deploy
 
 <s># <span data-t="ns-deploy-3">See it in the browser.</span></s>
-nightstar open</code></pre>
+staryard open</code></pre>
       </div>
     </div>
   </div>
