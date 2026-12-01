@@ -14,18 +14,18 @@ Open http://localhost:8000. The pages in the repo may show older text. The build
 # Sunriser page: browser tab and search result
 
 ## title
-Sunriser: Secure your ADLC
+Sunriser: guardrails for your AI agent
 
 ## description
-A Continuous-Security Approach for AI SDLC. Sunriser helps secure systems continuously as models, data, dependencies, and deployment environments evolve.
+Sunriser checks every call your AI agent makes to MCP servers, the shell and the network. Risky calls stop or wait for you, and every call is logged.
 
 # Top of the page
 
 ## hero (fits 30)
-A Continuous-Security Approach for AI SDLC
+Guardrails for your AI agent
 
 ## hero-sub (fits 30)
-Sunriser helps secure systems continuously as models, data, dependencies, and deployment environments evolve
+Every call checked before it runs
 
 ## soon
 The source will be public soon.
@@ -43,6 +43,43 @@ The PR is open. I called *merge_pull_request*. It returned *blocked by policy*, 
 
 ## chat-ask
 Ask your agent anything…
+
+# Safe by default: the principle, then the three risks
+
+## safe
+Safe by default
+
+## safe-sub (fits 60)
+Your agent reads freely. Risky calls stop or wait for you.
+
+## safe-text
+An agent does real harm when three things meet: tools that change things, your own keys, and an open network. Sunriser cuts each one.
+
+## safe-tools-title
+Tools that change things
+
+## safe-tools
+Block the tools you name, or hold them until you say yes.
+
+## safe-keys-title
+Your own keys
+
+## safe-keys
+Give the agent its own short-lived identity, limited to one namespace or one role.
+
+## safe-net-title
+An open network
+
+## safe-net
+Start the agent in a sandbox. Its only way out is a proxy that checks each host.
+
+# How it works: the heading above the steps
+
+## how
+How it works
+
+## how-sub (fits 60)
+Wrap your agent, add rules, run it.
 
 # Setup steps
 
@@ -91,22 +128,81 @@ only these tools get through, new ones stay blocked
 ## clirules-1 (the CLI rules tab)
 block shell commands by pattern
 
+## step3-title
+Run your agent, and answer when it asks
+
+## step3-result (what the reader gets from this step)
+Most calls run as before. A call on ask waits for your yes. A rule on dry-run blocks nothing and shows what it would have blocked.
+
+## ask-1 (the Ask a person tab)
+hold merges until you say yes
+
+## ask-2
+answer held calls in a terminal you keep open
+
+## dry-1 (the Try a rule first tab)
+block nothing, log what it would block
+
+## dry-2
+see how often it matched, then decide
+
+# Rules people start with
+
+## recipes
+Rules people start with
+
+## recipes-sub (fits 60)
+Copy one, then change it to fit.
+
+## recipe-merge
+A merge waits for a person.
+
+## recipe-careful
+No deletes, secrets or access changes. Running code is on dry-run.
+
+## recipe-refund
+Small refunds run. Big ones wait for you.
+
+## recipe-apply
+Terraform applies only from CI.
+
+## recipe-read
+The agent can read the cluster and change nothing.
+
 # Why the agent can't skip the rules
 
 ## agents
-Rules enforced outside your agent
+Rules live outside your agent
 
 ## agents-sub (fits 60)
-Deterministic checks on every tool call
+Checks before, during and after every call
 
 ## agents-text
-Make the rules external managed, not in .md files.
+A rule in a prompt or an .md file is a request. The agent can forget it or be talked out of it. A sunriser rule runs in its own process, so the agent cannot skip it.
 
 ## agents-mcp
 Lets agents read the rules and the audit log.
 
 ## agents-skill
 Tells agents what action they cannot do, so they know in advance.
+
+## before-title
+Know the rule
+
+## before
+Test a rule against one call with `rule test`. The skill tells the agent what it cannot do, so it plans around it.
+
+## during-title
+Check the call
+
+## during
+Guard checks the tool, its arguments and the host. A blocked call never runs. The agent is told why and stops.
+
+## after-title
+Keep the record
+
+## after
+Every call and every rule change goes into a chained log. `audit verify` shows if anyone rewrote it.
 
 # The product cards
 
@@ -151,10 +247,10 @@ Guard verifies your log chain has not been tampered with. Seal it with your SSH 
 # The orange block
 
 ## sun-1 (fits 31)
-One binary that keeps your
+One binary, the same rules,
 
 ## sun-2 (fits 31)
-AI SDLC secure as models evolve
+whichever model runs the agent
 
 ## sun-text
 Controllable and auditable.
@@ -221,6 +317,31 @@ What stays out
 
 ## out
 Sunriser is not a marketplace or a hosted service. It does not score risk or collect your telemetry.
+
+# Know the limits
+
+## limits
+Know the limits
+
+## limits-sub (fits 60)
+What each part stops, and what it does not.
+
+## limit-hook
+Reads the text of a shell command. `eval`, quoting tricks and scripts slip by. Treat it as a tripwire and a log.
+
+## limit-run
+Stops every program, whatever the text says. It works on macOS only so far.
+
+## limit-net
+Sees the host of an HTTPS connection, not the path. A warrant tells a read from a write.
+
+# Start: the last thing on the page
+
+## start
+Start in two commands
+
+## start-sub (fits 60)
+Find your agent's MCP servers, then put guard in front of one.
 
 # Nightstar page
 

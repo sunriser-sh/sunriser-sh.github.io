@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-t="title">Sunriser: Secure your ADLC</title>
-<meta name="description" data-t="description" content="A Continuous-Security Approach for AI SDLC. Sunriser helps secure systems continuously as models, data, dependencies, and deployment environments evolve.">
+<title data-t="title">Sunriser: guardrails for your AI agent</title>
+<meta name="description" data-t="description" content="Sunriser checks every call your AI agent makes to MCP servers, the shell and the network. Risky calls stop or wait for you, and every call is logged.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
 
   <div class="hero">
     <div>
-    <h1><span data-t="hero">A Continuous-Security Approach for AI SDLC</span><br><span class="dim" data-t="hero-sub">Sunriser helps secure systems continuously as models, data, dependencies, and deployment environments evolve</span></h1>
+    <h1><span data-t="hero">Guardrails for your AI agent</span><br><span class="dim" data-t="hero-sub">Every call checked before it runs</span></h1>
     <p class="soon"><span class="tag on">Private preview</span><span data-t="soon">The source will be public soon.</span></p>
     </div>
     <figure>
@@ -73,6 +73,33 @@ breaks       kubernetes 1.32       removes an API you still use</div>
       </div>
     </div>
   </div>
+
+  <!-- The principle first, then the risk, then what cuts each part of it. -->
+  <section id="safe">
+    <h2><span data-t="safe">Safe by default</span><br><span class="dim" data-t="safe-sub">Your agent reads freely. Risky calls stop or wait for you.</span></h2>
+    <p data-t="safe-text">An agent does real harm when three things meet: tools that change things, your own keys, and an open network. Sunriser cuts each one.</p>
+    <div class="pillars">
+      <div>
+        <span class="label">Guard</span>
+        <h3 data-t="safe-tools-title">Tools that change things</h3>
+        <p data-t="safe-tools">Block the tools you name, or hold them until you say yes.</p>
+      </div>
+      <div>
+        <span class="label">Warrant</span>
+        <h3 data-t="safe-keys-title">Your own keys</h3>
+        <p data-t="safe-keys">Give the agent its own short-lived identity, limited to one namespace or one role.</p>
+      </div>
+      <div>
+        <span class="label">Run</span>
+        <h3 data-t="safe-net-title">An open network</h3>
+        <p data-t="safe-net">Start the agent in a sandbox. Its only way out is a proxy that checks each host.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2><span data-t="how">How it works</span><br><span class="dim" data-t="how-sub">Wrap your agent, add rules, run it.</span></h2>
+  </section>
 
   <div class="setup">
     <div class="setup-copy">
@@ -159,9 +186,78 @@ sunriser mcp set github --allow <b>'get_*,list_*,search_*'</b></code></pre>
     </div>
   </div>
 
+  <div class="setup">
+    <div class="setup-copy">
+      <span class="label">Step 3</span>
+      <h3 data-t="step3-title">Run your agent, and answer when it asks</h3>
+      <p data-t="step3-result">Most calls run as before. A call on ask waits for your yes. A rule on dry-run blocks nothing and shows what it would have blocked.</p>
+    </div>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="ask">Ask a person</button>
+        <button role="tab" aria-selected="false" data-tab="dry">Try a rule first</button>
+      </div>
+      <div class="panel" data-panel="ask">
+        <header><span>Terminal</span><button class="copy">Copy</button></header>
+<pre><code><s># <span data-t="ask-1">hold merges until you say yes</span></s>
+sunriser rule add github merge_pull_request <b>--ask</b>
+
+<s># <span data-t="ask-2">answer held calls in a terminal you keep open</span></s>
+sunriser ask watch</code></pre>
+      </div>
+      <div class="panel" data-panel="dry" hidden>
+        <header><span>Terminal</span><button class="copy">Copy</button></header>
+<pre><code><s># <span data-t="dry-1">block nothing, log what it would block</span></s>
+sunriser rule add github create_release <b>--dry-run</b>
+
+<s># <span data-t="dry-2">see how often it matched, then decide</span></s>
+sunriser status</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- One example per line, so a reader can copy one and change it. -->
+  <section id="recipes">
+    <h2><span data-t="recipes">Rules people start with</span><br><span class="dim" data-t="recipes-sub">Copy one, then change it to fit.</span></h2>
+    <div class="panel">
+      <header><span>Terminal</span><button class="copy">Copy</button></header>
+<pre><code><s># <span data-t="recipe-merge">A merge waits for a person.</span></s>
+sunriser rule add github merge_pull_request --ask
+
+<s># <span data-t="recipe-careful">No deletes, secrets or access changes. Running code is on dry-run.</span></s>
+sunriser preset set kubernetes careful
+
+<s># <span data-t="recipe-refund">Small refunds run. Big ones wait for you.</span></s>
+sunriser rule add shop 'refund_order amount>50' --ask
+
+<s># <span data-t="recipe-apply">Terraform applies only from CI.</span></s>
+sunriser rule add bash 'terraform apply*'
+
+<s># <span data-t="recipe-read">The agent can read the cluster and change nothing.</span></s>
+sunriser mcp set kubernetes --access read</code></pre>
+    </div>
+  </section>
+
   <section id="agents">
-    <h2><span data-t="agents">Rules enforced outside your agent</span><br><span class="dim" data-t="agents-sub">Deterministic checks on every tool call</span></h2>
-    <p data-t="agents-text">Make the rules external managed, not in .md files.</p>
+    <h2><span data-t="agents">Rules live outside your agent</span><br><span class="dim" data-t="agents-sub">Checks before, during and after every call</span></h2>
+    <p data-t="agents-text">A rule in a prompt or an .md file is a request. The agent can forget it or be talked out of it. A sunriser rule runs in its own process, so the agent cannot skip it.</p>
+    <div class="pillars">
+      <div>
+        <span class="label">01 · before</span>
+        <h3 data-t="before-title">Know the rule</h3>
+        <p data-t="before">Test a rule against one call with <code>rule test</code>. The skill tells the agent what it cannot do, so it plans around it.</p>
+      </div>
+      <div>
+        <span class="label">02 · during</span>
+        <h3 data-t="during-title">Check the call</h3>
+        <p data-t="during">Guard checks the tool, its arguments and the host. A blocked call never runs. The agent is told why and stops.</p>
+      </div>
+      <div>
+        <span class="label">03 · after</span>
+        <h3 data-t="after-title">Keep the record</h3>
+        <p data-t="after">Every call and every rule change goes into a chained log. <code>audit verify</code> shows if anyone rewrote it.</p>
+      </div>
+    </div>
     <div class="rows">
       <div><code>sunriser mcp serve</code><p data-t="agents-mcp">Lets agents read the rules and the audit log.</p></div>
       <div><code>sunriser skill install</code><p data-t="agents-skill">Tells agents what action they cannot do, so they know in advance.</p></div>
@@ -255,7 +351,7 @@ sunriser mcp set github --allow <b>'get_*,list_*,search_*'</b></code></pre>
     <div class="sunblock">
       <pre aria-hidden="true" id="ascii"></pre>
       <div class="words">
-        <h2><span data-t="sun-1">One binary that keeps your</span><br><span data-t="sun-2">AI SDLC secure as models evolve</span></h2>
+        <h2><span data-t="sun-1">One binary, the same rules,</span><br><span data-t="sun-2">whichever model runs the agent</span></h2>
         <p data-t="sun-text">Controllable and auditable.</p>
       </div>
     </div>
@@ -315,6 +411,25 @@ sunriser mcp set github --allow <b>'get_*,list_*,search_*'</b></code></pre>
         <h3 data-t="out-title">What stays out</h3>
         <p data-t="out">Sunriser is not a marketplace or a hosted service. It does not score risk or collect your telemetry.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Say plainly what each part does not stop. -->
+  <section id="limits">
+    <h2><span data-t="limits">Know the limits</span><br><span class="dim" data-t="limits-sub">What each part stops, and what it does not.</span></h2>
+    <div class="rows">
+      <div><code>sunriser hook</code><p data-t="limit-hook">Reads the text of a shell command. <code>eval</code>, quoting tricks and scripts slip by. Treat it as a tripwire and a log.</p></div>
+      <div><code>sunriser run</code><p data-t="limit-run">Stops every program, whatever the text says. It works on macOS only so far.</p></div>
+      <div><code>net</code><p data-t="limit-net">Sees the host of an HTTPS connection, not the path. A warrant tells a read from a write.</p></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2><span data-t="start">Start in two commands</span><br><span class="dim" data-t="start-sub">Find your agent's MCP servers, then put guard in front of one.</span></h2>
+    <div class="panel">
+      <header><span>Terminal</span><button class="copy">Copy</button></header>
+<pre><code>sunriser mcp discover
+sunriser mcp adopt <b>github</b></code></pre>
     </div>
   </section>
 
