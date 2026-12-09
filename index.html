@@ -7,7 +7,9 @@
 <meta name="description" data-t="description" content="Sunriser checks every shell command and MCP call your AI agent makes. Risky ones are blocked, the agent is told why, and every call is logged.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Night or day, set before the page paints: the last choice, or what the system prefers. -->
+<script>{ let saved; try { saved = localStorage.theme; } catch {} document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day"); }</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -19,18 +21,27 @@
       <a href="/" aria-current="page">Sunriser</a>
       <a href="/staryard/">Staryard</a>
     </div>
+    <button class="sky" type="button" data-sky><i></i></button>
   </nav>
 
   <!-- 1. What it does -->
-  <section class="lead">
-    <h1><span data-t="hero">Stop your AI agent before it does something risky</span></h1>
-    <p class="intro" data-t="hero-text">Sunriser sits between your AI agent and your tools. It checks every shell command and MCP call before it runs. Risky ones are blocked, and the agent is told why. Every call is written to a log you can check.</p>
-    <p class="works" data-t="hero-works">Works with Claude Code, Cursor, pi, Claude Desktop, Windsurf and VS Code.</p>
-    <div class="panel">
-      <header><span>Install</span><button class="copy">Copy</button></header>
+  <section class="lead hero">
+    <div>
+      <p class="epigraph"><span data-t="epigraph">The unexamined command is not worth running.</span><cite data-t="epigraph-by">after Socrates</cite></p>
+      <h1><span data-t="hero">Stop your AI agent before it does something risky</span></h1>
+      <p class="intro" data-t="hero-text">Sunriser sits between your AI agent and your tools. It checks every shell command and MCP call before it runs. Risky ones are blocked, and the agent is told why. Every call is written to a log you can check.</p>
+      <p class="works" data-t="hero-works">Works with Claude Code, Cursor, pi, Claude Desktop, Windsurf and VS Code.</p>
+      <div class="panel">
+        <header><span>Install</span><button class="copy">Copy</button></header>
 <pre><code>go install github.com/sunriser-sh/sunriser/cmd/sunriser@latest</code></pre>
+      </div>
+      <p class="soon"><span class="tag on">Private preview</span><span data-t="soon">The source will be public soon.</span></p>
     </div>
-    <p class="soon"><span class="tag on">Private preview</span><span data-t="soon">The source will be public soon.</span></p>
+    <!-- The painting is drawn by site.js. A click on it turns the page to night or day. -->
+    <figure class="painting">
+      <button class="scene" type="button" data-sky><canvas width="96" height="72"></canvas></button>
+      <figcaption><span data-t="scene-credit">After Claude Monet, <em>Impression, Sunrise</em>, 1872. Someone is already at work on the water.</span> <span class="when-day" data-t="scene-set">Click the painting to set the sun.</span><span class="when-night" data-t="scene-rise">Click the painting to raise the sun.</span></figcaption>
+    </figure>
   </section>
 
   <!-- The whole idea in one real run -->
@@ -58,6 +69,7 @@ The rule is there because: merges need a human. Stop and tell the user.</code></
 
     <div class="get">
       <div>
+        <p class="q" data-t="q-1">What should never happen?</p>
         <h3 data-t="get-1">Safe rules from the first minute</h3>
         <p data-t="get-1-text">Installing the hook turns on a starting list. Deleting files, <code>sudo</code>, force pushes and wiping disks are refused.</p>
       </div>
@@ -71,6 +83,7 @@ git reset --hard*, kubectl delete *, terraform destroy*,
 
     <div class="get">
       <div>
+        <p class="q" data-t="q-2">What do you not know yet?</p>
         <h3 data-t="get-2">It shows the risks you have not blocked yet</h3>
         <p data-t="get-2-text">Sunriser spots risky commands that still run, and tells you how often. You choose which ones to block.</p>
       </div>
@@ -84,6 +97,7 @@ git reset --hard*, kubectl delete *, terraform destroy*,
 
     <div class="get">
       <div>
+        <p class="q" data-t="q-3">What happened while you were away?</p>
         <h3 data-t="get-3">A record of every call</h3>
         <p data-t="get-3-text">Each call is logged, allowed or blocked, with the agent that made it. So is each rule change, with who made it and why.</p>
       </div>
@@ -98,6 +112,7 @@ git reset --hard*, kubectl delete *, terraform destroy*,
 
     <div class="get">
       <div>
+        <p class="q" data-t="q-4">Who guards the guard?</p>
         <h3 data-t="get-4">Proof that nobody edited the record</h3>
         <p data-t="get-4-text">Every line holds a hash of the line before. If anyone changes or deletes a line, <code>verify</code> shows it.</p>
       </div>
@@ -191,11 +206,19 @@ sunriser status</code></pre>
     <p><span class="label" data-t="limits">Know the limits</span> <span data-t="limit-hook">Sunriser reads the text of a shell command. Tricks like <code>eval</code> or a script can slip past it. Treat it as a tripwire and a log, not a sandbox.</span></p>
   </section>
 
-  <footer>
-    <span>sunriser.sh</span>
-    <span class="end" data-t="footer">Open source soon</span>
-  </footer>
 </div>
+
+<!-- One last thought. Its two phrases are the two products. -->
+<footer>
+  <div class="wrap">
+    <blockquote class="kant">
+      <p><span data-t="kant-1">Two things fill the mind with ever new and increasing admiration and awe:</span> <a href="/staryard/" data-t="kant-stars">the starry heavens above me</a> <span data-t="kant-and">and</span> <a href="/" data-t="kant-law">the moral law within me</a>.</p>
+      <cite data-t="kant-by">Immanuel Kant, 1788</cite>
+    </blockquote>
+    <p class="colophon"><span>sunriser.sh</span><span class="end" data-t="footer">Open source soon</span></p>
+  </div>
+  <canvas class="horizon" width="160" height="32" aria-hidden="true"></canvas>
+</footer>
 
 <script src="/site.js"></script>
 </body>

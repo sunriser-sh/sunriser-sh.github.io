@@ -21,6 +21,12 @@ Sunriser checks every shell command and MCP call your AI agent makes. Risky ones
 
 # 1. What it does
 
+## epigraph (the thought above the headline)
+The unexamined command is not worth running.
+
+## epigraph-by
+after Socrates
+
 ## hero (fits 40)
 Stop your AI agent before it does something risky
 
@@ -32,6 +38,17 @@ Works with Claude Code, Cursor, pi, Claude Desktop, Windsurf and VS Code.
 
 ## soon
 The source will be public soon.
+
+# The painting beside the headline. A click on it turns the page to night or day.
+
+## scene-credit
+After Claude Monet, *Impression, Sunrise*, 1872. Someone is already at work on the water.
+
+## scene-set (shows by day)
+Click the painting to set the sun.
+
+## scene-rise (shows by night)
+Click the painting to raise the sun.
 
 # The whole idea in one real run
 
@@ -58,11 +75,17 @@ What you get
 ## get-sub (fits 60)
 Each box shows what its command prints.
 
+## q-1 (the question above it)
+What should never happen?
+
 ## get-1
 Safe rules from the first minute
 
 ## get-1-text
 Installing the hook turns on a starting list. Deleting files, `sudo`, force pushes and wiping disks are refused.
+
+## q-2
+What do you not know yet?
 
 ## get-2
 It shows the risks you have not blocked yet
@@ -70,11 +93,17 @@ It shows the risks you have not blocked yet
 ## get-2-text
 Sunriser spots risky commands that still run, and tells you how often. You choose which ones to block.
 
+## q-3
+What happened while you were away?
+
 ## get-3
 A record of every call
 
 ## get-3-text
 Each call is logged, allowed or blocked, with the agent that made it. So is each rule change, with who made it and why.
+
+## q-4
+Who guards the guard?
 
 ## get-4
 Proof that nobody edited the record
@@ -151,6 +180,12 @@ Staryard: ship your apps on any Kubernetes cluster
 ## description-staryard
 PaaS solution for Kubernetes
 
+## staryard-epigraph (the thought above the headline)
+We are all in the gutter, but some of us are looking at the stars.
+
+## staryard-epigraph-by
+Oscar Wilde, 1892
+
 ## staryard-sub (fits 60)
 PaaS solution for Kubernetes
 
@@ -194,6 +229,21 @@ Builds your app and deploys it to the cluster you just made.
 See it in the browser.
 
 # Every page: bottom
+
+## kant-1 (the last thought. The two phrases after it link to Staryard and to Sunriser)
+Two things fill the mind with ever new and increasing admiration and awe:
+
+## kant-stars
+the starry heavens above me
+
+## kant-and
+and
+
+## kant-law
+the moral law within me
+
+## kant-by
+Immanuel Kant, 1788
 
 ## footer
 Open source soon

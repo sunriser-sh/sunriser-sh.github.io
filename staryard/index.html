@@ -7,7 +7,9 @@
 <meta name="description" data-t="description-staryard" content="PaaS solution for Kubernetes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Night or day, set before the page paints: the last choice, or what the system prefers. -->
+<script>{ let saved; try { saved = localStorage.theme; } catch {} document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day"); }</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -19,9 +21,11 @@
       <a href="/">Sunriser</a>
       <a href="/staryard/" aria-current="page">Staryard</a>
     </div>
+    <button class="sky" type="button" data-sky><i></i></button>
   </nav>
 
   <section class="lead" id="staryard">
+    <p class="epigraph"><span data-t="staryard-epigraph">We are all in the gutter, but some of us are looking at the stars.</span><cite data-t="staryard-epigraph-by">Oscar Wilde, 1892</cite></p>
     <h1>Staryard <span class="tag">Soon</span><br><span class="dim" data-t="staryard-sub">PaaS solution for Kubernetes</span></h1>
     <div class="rows">
       <div><code>staryard deploy</code><p data-t="staryard-deploy">Ship your app to your Kubernetes cluster without a Dockerfile or YAML.</p></div>
@@ -82,11 +86,19 @@ staryard open</code></pre>
     </div>
   </div>
 
-  <footer>
-    <span>sunriser.sh</span>
-    <span class="end" data-t="footer">Open source soon</span>
-  </footer>
 </div>
+
+<!-- One last thought. Its two phrases are the two products. -->
+<footer>
+  <div class="wrap">
+    <blockquote class="kant">
+      <p><span data-t="kant-1">Two things fill the mind with ever new and increasing admiration and awe:</span> <a href="/staryard/" data-t="kant-stars">the starry heavens above me</a> <span data-t="kant-and">and</span> <a href="/" data-t="kant-law">the moral law within me</a>.</p>
+      <cite data-t="kant-by">Immanuel Kant, 1788</cite>
+    </blockquote>
+    <p class="colophon"><span>sunriser.sh</span><span class="end" data-t="footer">Open source soon</span></p>
+  </div>
+  <canvas class="horizon" width="160" height="32" aria-hidden="true"></canvas>
+</footer>
 
 <script src="/site.js"></script>
 </body>

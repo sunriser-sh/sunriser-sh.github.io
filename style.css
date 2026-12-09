@@ -1,13 +1,34 @@
+/* Day is the default. Night is the same page before the sun is up. */
 :root {
-  --bg: #121820;
-  --bg-2: #1a222b;
-  --line: #26303a;
-  --fg: #e8ecef;
-  --dim: rgba(232, 236, 239, .42);
-  --mute: rgba(232, 236, 239, .62);
+  --bg: #fbf8f1;
+  --fg: #121820;
+  --mute: #4a525b;
+  --dim: #8a8d8c; /* large lines only: too light for small text */
+  --line: #e3ddd0;
   --sun: #ff5a1f;
+  --sun-ink: #c2410c; /* the sun colour, dark enough to read on paper */
   --ok: #7fd18b;
+  /* The sunrise on the water, from the horizon down. */
+  --b1: #ffd84a;
+  --b2: #ffab1a;
+  --b3: #ff5a1f;
+  --b4: #d9304a;
+  --b5: #7a2a58;
+  /* Terminal panels stay dark in both themes. */
+  --panel: #0e141b;
+  --panel-head: #111820;
+  --panel-fg: #e8ecef;
+  --panel-dim: rgba(232, 236, 239, .46);
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --serif: "EB Garamond", Georgia, serif;
+}
+[data-theme="night"] {
+  --bg: #121820;
+  --fg: #e8ecef;
+  --mute: rgba(232, 236, 239, .66);
+  --dim: rgba(232, 236, 239, .42);
+  --line: #26303a;
+  --sun-ink: #ff7a45;
 }
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -15,101 +36,129 @@ body {
   background: var(--bg); color: var(--fg);
   font: 400 16px/1.5 Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 1.6s, color 1.6s; /* the sky changes with the sun */
 }
+@media (prefers-reduced-motion: reduce) { body, .sky i { transition: none !important; } }
 a { color: inherit; text-decoration: none; }
 code, pre { font-family: var(--mono); }
+:not(pre) > code { font-size: .88em; padding: 1px 5px; background: color-mix(in srgb, var(--fg) 8%, transparent); }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
 @media (max-width: 720px) { .wrap { padding: 0 16px; } }
 
-/* announcement */
-
 /* nav */
 nav { display: flex; align-items: center; gap: 32px; height: 64px; }
-.logo { font-weight: 500; font-size: 18px; letter-spacing: -.4px; display: flex; align-items: center; gap: 8px; }
+.logo { font-weight: 600; font-size: 18px; letter-spacing: -.4px; display: flex; align-items: center; gap: 8px; }
 .logo i { width: 14px; height: 7px; background: var(--sun); border-radius: 14px 14px 0 0; display: inline-block; }
 nav .links { display: flex; gap: 28px; font-size: 14px; color: var(--mute); }
-nav .links a:hover { color: var(--fg); }
-nav .end { margin-left: auto; display: flex; gap: 8px; }
-@media (max-width: 720px) { nav .links { gap: 18px; } }
+nav .links a:hover, nav .links a[aria-current="page"] { color: var(--fg); }
+@media (max-width: 720px) { nav { gap: 20px; } nav .links { gap: 18px; } }
 
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer; border: 0; font-family: inherit; }
-.btn.light { background: var(--fg); color: #0e141b; }
-.btn.ghost { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px #34404c; }
-.btn.ghost:hover { box-shadow: inset 0 0 0 1px #56677a; }
+/* The switch: a square sun over a horizon. At night it has set. */
+.sky { margin-left: auto; position: relative; width: 40px; height: 26px; padding: 0; border: 0; border-bottom: 2px solid var(--fg); background: none; overflow: hidden; cursor: pointer; }
+.sky i { position: absolute; left: 13px; bottom: 0; width: 14px; height: 14px; background: var(--sun); transition: transform .8s; }
+[data-theme="night"] .sky i { transform: translateY(11px); }
 
 /* type */
-h1, h2 { font-weight: 400; letter-spacing: -.026em; line-height: 1.15; }
-h1 { font-size: clamp(30px, 4.2vw, 44px); }
-h2 { font-size: clamp(28px, 3.6vw, 40px); }
-.dim { color: var(--dim); }
-.label { font-size: 13px; font-weight: 500; color: var(--dim); }
+h1, h2 { font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+h1 { font-size: clamp(38px, 5.2vw, 64px); }
+h2 { font-size: clamp(30px, 3.8vw, 44px); line-height: 1.12; }
+.dim { color: var(--dim); font-weight: 400; }
+.label, cite { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+/* Small squares in the sunrise colours. Each part of the page is a little later in the morning. */
+.q::before, cite::before, .setup .label::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; background: var(--c, var(--sun)); }
+
+/* The questions: an old book's voice beside the terminal's. */
+.epigraph, .q, .kant p { font-family: var(--serif); font-style: italic; letter-spacing: -.01em; }
+.epigraph { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; margin-bottom: 28px; }
+cite { display: block; margin-top: 10px; }
 
 /* sections */
 section { padding: 120px 0 0; }
 section > p { margin-top: 20px; max-width: 64ch; color: var(--mute); }
-.tag { font-size: 13px; font-weight: 500; color: var(--dim); }
-.tag.on { color: var(--ok); }
-h2 .tag, h1 .tag { vertical-align: middle; margin-left: 12px; }
+.tag { display: inline-block; padding: 3px 8px; background: var(--b1); color: #121820; font: 500 11px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+h1 .tag { vertical-align: middle; margin-left: 12px; }
 
 /* top */
-.lead h1 { max-width: 24ch; }
-.intro { margin-top: 20px; max-width: 60ch; font-size: 18px; color: var(--mute); }
-.works { margin-top: 12px; font-size: 14px; color: var(--dim); }
+section.lead { padding-top: 56px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 64px; }
+.hero h1 { max-width: 14ch; }
+.intro { margin-top: 24px; max-width: 54ch; font-size: 18px; color: var(--mute); }
+.works { margin-top: 12px; font-size: 14px; color: var(--mute); }
 .lead .panel { max-width: 640px; margin-top: 32px; }
 .soon { margin-top: 20px; color: var(--mute); font-size: 15px; }
 .soon .tag { margin-right: 12px; }
 section > .panel { margin-top: 40px; }
-.panel i { font-style: normal; color: var(--ok); }
+@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 
-/* what you get: words on the left, real output on the right */
-.get { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 56px; padding-top: 48px; }
-.get h3 { font-weight: 500; font-size: 20px; letter-spacing: -.02em; }
-.get p { color: var(--mute); margin-top: 10px; }
+/* The painting. It is also the day and night switch. */
+.scene { display: block; width: 100%; padding: 0; border: 0; cursor: pointer;
+  background: linear-gradient(#6f8aa0 0 30%, #a9b4b3 0 48%, #f0b98a 0 58%, #5f7b8f 0); } /* shows only without JavaScript */
+.scene canvas, .horizon { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.painting figcaption { margin-top: 12px; font-size: 13px; color: var(--mute); }
+/* The five sunrise colours under the painting, like a painter's test strip. */
+.painting figcaption::before { content: ""; display: block; width: 90px; height: 18px; margin-bottom: 12px;
+  background: linear-gradient(90deg, var(--b5) 0 20%, var(--b4) 0 40%, var(--b3) 0 60%, var(--b2) 0 80%, var(--b1) 0); }
+/* The hint that fits the hour. Without JavaScript there is no theme, so no hint and no switch. */
+.when-day, .when-night, :root:not([data-theme]) .sky { display: none; }
+[data-theme="day"] .when-day, [data-theme="night"] .when-night { display: inline; }
+
+/* what you get: the question and the words on the left, real output on the right */
+.get { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 56px; padding-top: 56px; --c: var(--b5); }
+.get:nth-of-type(2) { --c: var(--b4); }
+.get:nth-of-type(3) { --c: var(--b3); }
+.get:nth-of-type(4) { --c: var(--b2); }
+.get > div { min-width: 0; }
+.q { font-size: 27px; line-height: 1.15; }
+.q::before { display: block; margin-bottom: 14px; }
+.get h3 { margin-top: 14px; font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+.get p:not(.q) { color: var(--mute); margin-top: 8px; }
 .get .panel { margin-top: 0; }
-@media (max-width: 900px) { .get { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 40px; } }
+@media (max-width: 900px) { .get { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 48px; } }
 
 .note { padding-top: 96px; }
 .note p { max-width: 70ch; color: var(--mute); }
 .note .label { margin-right: 8px; color: var(--fg); }
 
 /* setup */
-.setup { display: grid; grid-template-columns: 320px 1fr; gap: 56px; padding-top: 72px; }
-.setup + .setup { padding-top: 48px; }
-.setup-copy h3 { margin-top: 10px; }
-.setup-copy h3 { font-weight: 500; font-size: 20px; letter-spacing: -.02em; }
-.setup-copy p { color: var(--mute); margin-top: 10px; }
-.setup-copy code { font-size: 13px; }
-.add, .panel b { color: var(--sun); font-weight: 400; }
-.tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; color: var(--dim); }
-.tabs button { background: none; border: 0; color: inherit; font: inherit; padding: 0 0 8px; cursor: pointer; }
-.tabs button:hover { color: var(--mute); }
-.tabs button[aria-selected="true"] { color: var(--fg); box-shadow: inset 0 -1px 0 var(--fg); }
-.panel { margin-top: 16px; background: #0e141b; border-radius: 10px; overflow: hidden; }
-.panel[hidden] { display: none; }
-.panel header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 20px; font: 12px var(--mono); color: var(--dim); background: #111820; }
-.panel pre { margin: 0; padding: 20px; font: 13px/1.8 var(--mono); color: var(--fg); overflow-x: auto; }
-.panel s { text-decoration: none; color: var(--dim); }
-.copy { background: none; border: 0; color: var(--mute); font: 500 12px Inter, sans-serif; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
-.copy:hover { background: #1f2833; color: var(--fg); }
-:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+.setup { display: grid; grid-template-columns: 320px 1fr; gap: 56px; padding-top: 72px; --c: var(--b4); }
+.setup + .setup { padding-top: 48px; --c: var(--b3); }
+.setup + .setup + .setup { --c: var(--b2); }
+.setup + .setup + .setup + .setup { --c: var(--b1); }
 .setup > div { min-width: 0; }
-.term, .panel pre, .json { scrollbar-width: thin; scrollbar-color: #2e3945 transparent; }
+.setup > .panel { margin-top: 0; }
+.setup-copy h3 { margin-top: 10px; font-weight: 600; font-size: 20px; letter-spacing: -.02em; }
+.setup-copy p { color: var(--mute); margin-top: 10px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; color: var(--mute); }
+.tabs button { background: none; border: 0; color: inherit; font: inherit; padding: 0 0 8px; cursor: pointer; }
+.tabs button:hover { color: var(--fg); }
+.tabs button[aria-selected="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--sun); }
 @media (max-width: 900px) { .setup { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; } }
 
-/* agents list */
+/* terminal panels */
+.panel { margin-top: 16px; background: var(--panel); color: var(--panel-fg); overflow: hidden; }
+.panel[hidden] { display: none; }
+.panel header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 20px; font: 12px var(--mono); color: var(--panel-dim); background: var(--panel-head); }
+.panel pre { margin: 0; padding: 20px; font: 13px/1.8 var(--mono); overflow-x: auto; scrollbar-width: thin; scrollbar-color: #2e3945 transparent; }
+.panel s { text-decoration: none; color: var(--panel-dim); }
+.panel i { font-style: normal; color: var(--ok); }
+.panel b { color: var(--sun); font-weight: 400; }
+.copy { background: none; border: 0; color: rgba(232, 236, 239, .66); font: 500 12px Inter, sans-serif; padding: 4px 10px; cursor: pointer; }
+.copy:hover { background: #1f2833; color: var(--panel-fg); }
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+
+/* command list */
 .rows { margin-top: 48px; border-top: 1px solid var(--line); }
 .rows div { display: grid; grid-template-columns: 320px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-.rows code { font-size: 14px; }
+.rows code { font-size: 14px; justify-self: start; }
 .rows p { color: var(--mute); }
 @media (max-width: 720px) { .rows div { grid-template-columns: 1fr; gap: 6px; } }
 
-/* footer */
-footer { margin-top: 120px; border-top: 1px solid var(--line); padding: 28px 0 48px; font-size: 13px; color: var(--dim); display: flex; gap: 24px; flex-wrap: wrap; }
-footer a:hover { color: var(--fg); }
-footer .end { margin-left: auto; }
-
-/* pages */
-nav .links a[aria-current="page"] { color: var(--fg); }
-section.lead { padding-top: 72px; }
-.setup > .panel { margin-top: 0; }
-.get > div { min-width: 0; }
+/* footer: one last thought, then the sun on the water */
+footer { margin-top: 140px; }
+.kant p { font-size: clamp(26px, 3.4vw, 42px); line-height: 1.15; max-width: 24ch; }
+.kant a { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.kant a:hover { color: var(--sun-ink); }
+.kant cite { margin-top: 20px; }
+.colophon { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 64px; font-size: 13px; color: var(--mute); }
+.colophon .end { margin-left: auto; }
+.horizon { margin-top: 8px; }
