@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-t="title-staryard">Staryard: ship your apps on any Kubernetes cluster</title>
-<meta name="description" data-t="description-staryard" content="PaaS solution for Kubernetes">
+<title data-t="title-staryard">Staryard: deploy your apps to any Kubernetes cluster</title>
+<meta name="description" data-t="description-staryard" content="Staryard deploys your apps to your own Kubernetes cluster. You do not need a Dockerfile or YAML.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -25,12 +25,12 @@
   </nav>
 
   <section class="lead" id="staryard">
-    <p class="epigraph"><span data-t="staryard-epigraph">We are all in the gutter, but some of us are looking at the stars.</span><cite data-t="staryard-epigraph-by">Oscar Wilde, 1892</cite></p>
+    <p class="epigraph"><span data-t="staryard-epigraph">We are all in the gutter, but some of us are looking at the stars.</span></p>
     <h1>Staryard <span class="tag">Soon</span><br><span class="dim" data-t="staryard-sub">PaaS solution for Kubernetes</span></h1>
     <div class="rows">
-      <div><code>staryard deploy</code><p data-t="staryard-deploy">Ship your app to your Kubernetes cluster without a Dockerfile or YAML.</p></div>
-      <div><code>staryard process scale web=3</code><p data-t="staryard-scale">Scale each process of your app.</p></div>
-      <div><code>staryard logs</code><p data-t="staryard-logs">Monitor your app with logs and incidents.</p></div>
+      <div><code>staryard deploy</code><p data-t="staryard-deploy">Deploy your app to your Kubernetes cluster. You do not need a Dockerfile or YAML.</p></div>
+      <div><code>staryard process scale web=3</code><p data-t="staryard-scale">Choose how many copies of each process run.</p></div>
+      <div><code>staryard logs</code><p data-t="staryard-logs">Read your app's logs and see its incidents.</p></div>
     </div>
   </section>
 
@@ -38,7 +38,7 @@
     <div class="setup-copy">
       <span class="label">Step 1</span>
       <h3 data-t="ns-step1-title">Install the CLI</h3>
-      <p data-t="ns-step1-note">The installer opens with the first release.</p>
+      <p data-t="ns-step1-note">The installer will work once the first release is out.</p>
     </div>
     <div>
       <div class="panel">
@@ -52,15 +52,15 @@
     <div class="setup-copy">
       <span class="label">Step 2</span>
       <h3 data-t="ns-step2-title">Create a cluster in your cloud</h3>
-      <p data-t="ns-step2-note">DigitalOcean, AWS, GCP, Azure, Linode, Hetzner and more.</p>
+      <p data-t="ns-step2-note">Works with DigitalOcean, AWS, GCP, Azure, Linode, Hetzner and others.</p>
     </div>
     <div>
       <div class="panel">
         <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="ns-cluster-1">Create an API token in your DigitalOcean account first.</span></s>
+<pre><code><s># <span data-t="ns-cluster-1">First create an API token in your DigitalOcean account.</span></s>
 export DIGITALOCEAN_TOKEN=...
 
-<s># <span data-t="ns-cluster-2">Creates the cluster and installs staryard on it.</span></s>
+<s># <span data-t="ns-cluster-2">This creates the cluster and installs Staryard on it.</span></s>
 staryard cluster create prod <b>--provider digitalocean</b></code></pre>
       </div>
     </div>
@@ -74,13 +74,13 @@ staryard cluster create prod <b>--provider digitalocean</b></code></pre>
     <div>
       <div class="panel">
         <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="ns-deploy-1">In any app folder with a Procfile. Detects the stack and writes the config.</span></s>
+<pre><code><s># <span data-t="ns-deploy-1">Run this in an app folder that has a Procfile. It detects the stack and writes the config.</span></s>
 staryard init
 
-<s># <span data-t="ns-deploy-2">Builds your app and deploys it to the cluster you just made.</span></s>
+<s># <span data-t="ns-deploy-2">This builds your app and deploys it to your new cluster.</span></s>
 staryard deploy
 
-<s># <span data-t="ns-deploy-3">See it in the browser.</span></s>
+<s># <span data-t="ns-deploy-3">Open the app in your browser.</span></s>
 staryard open</code></pre>
       </div>
     </div>
@@ -93,7 +93,6 @@ staryard open</code></pre>
   <div class="wrap">
     <blockquote class="kant">
       <p><span data-t="kant-1">Two things fill the mind with ever new and increasing admiration and awe:</span> <a href="/staryard/" data-t="kant-stars">the starry heavens above me</a> <span data-t="kant-and">and</span> <a href="/" data-t="kant-law">the moral law within me</a>.</p>
-      <cite data-t="kant-by">Immanuel Kant, 1788</cite>
     </blockquote>
     <p class="colophon"><span>sunriser.sh</span><span class="end" data-t="footer">Open source soon</span></p>
   </div>

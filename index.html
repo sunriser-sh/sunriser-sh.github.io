@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-t="title">Sunriser: stop your AI agent before it does something risky</title>
-<meta name="description" data-t="description" content="Sunriser checks every shell command and MCP call your AI agent makes. Risky ones are blocked, the agent is told why, and every call is logged.">
+<title data-t="title">Sunriser: track and block the commands your AI agent runs</title>
+<meta name="description" data-t="description" content="Sunriser keeps a log of every shell command and MCP call your AI agent makes, and lets you allow or block each one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,51 +27,51 @@
   <!-- 1. What it does -->
   <section class="lead hero">
     <div>
-      <p class="epigraph"><span data-t="epigraph">The unexamined command is not worth running.</span><cite data-t="epigraph-by">after Socrates</cite></p>
-      <h1><span data-t="hero">Stop your AI agent before it does something risky</span></h1>
-      <p class="intro" data-t="hero-text">Sunriser sits between your AI agent and your tools. It checks every shell command and MCP call before it runs. Risky ones are blocked, and the agent is told why. Every call is written to a log you can check.</p>
+      <p class="epigraph"><span data-t="epigraph">The unexamined command is not worth running.</span></p>
+      <h1><span data-t="hero">Track every command your AI agent runs</span></h1>
+      <p class="intro" data-t="hero-text">Sunriser keeps a log of every shell command and MCP call your AI agent makes. You can allow or block each one. It is for people who care about security and want to know what their agent has run.</p>
       <p class="works" data-t="hero-works">Works with Claude Code, Cursor, pi, Claude Desktop, Windsurf and VS Code.</p>
       <div class="panel">
         <header><span>Install</span><button class="copy">Copy</button></header>
 <pre><code>go install github.com/sunriser-sh/sunriser/cmd/sunriser@latest</code></pre>
       </div>
-      <p class="soon"><span class="tag on">Private preview</span><span data-t="soon">The source will be public soon.</span></p>
+      <p class="soon"><span class="tag on">Private preview</span><span data-t="soon">The source code will be public soon.</span></p>
     </div>
     <!-- The painting is drawn by site.js. A click on it turns the page to night or day. -->
     <figure class="painting">
       <button class="scene" type="button" data-sky><canvas width="96" height="72"></canvas></button>
-      <figcaption><span data-t="scene-credit">After Claude Monet, <em>Impression, Sunrise</em>, 1872. Someone is already at work on the water.</span> <span class="when-day" data-t="scene-set">Click the painting to set the sun.</span><span class="when-night" data-t="scene-rise">Click the painting to raise the sun.</span></figcaption>
+      <figcaption><span data-t="scene-credit">A pixel version of Claude Monet's <em>Impression, Sunrise</em> (1872).</span> <span class="when-day" data-t="scene-set">Click it to switch the page to night.</span><span class="when-night" data-t="scene-rise">Click it to switch the page to day.</span></figcaption>
     </figure>
   </section>
 
   <!-- The whole idea in one real run -->
   <section>
-    <h2><span data-t="demo">Here is what happens</span><br><span class="dim" data-t="demo-sub">Real output. Nothing on this page is a mockup.</span></h2>
+    <h2><span data-t="demo">How it works</span></h2>
     <div class="panel">
       <header><span>Terminal</span></header>
-<pre><code><s># <span data-t="demo-1">You say merges need a person.</span></s>
+<pre><code><s># <span data-t="demo-1">Add a rule: stop the agent from merging pull requests.</span></s>
 $ sunriser rule add bash 'gh pr merge*' --why 'merges need a human'
   denies gh pr merge*  why: merges need a human
 
-<s># <span data-t="demo-2">Your agent works as usual. Sunriser checks each call.</span></s>
+<s># <span data-t="demo-2">The agent works as usual until a command matches a Sunriser rule. Then the unwanted command is blocked.</span></s>
 <s>agent  →</s> gh pr create --fill     <i>allowed</i>
 <s>agent  →</s> gh pr merge 42          <b>blocked</b>
 
-<s># <span data-t="demo-3">What the agent reads back. It stops and asks you.</span></s>
+<s># <span data-t="demo-3">This is what the agent sees. It stops and tells you.</span></s>
 sunriser: command matches blocked pattern "gh pr merge*".
 The rule is there because: merges need a human. Stop and tell the user.</code></pre>
     </div>
   </section>
 
-  <!-- 2. What you get -->
+  <!-- 2. Use cases -->
   <section>
-    <h2><span data-t="get">What you get</span><br><span class="dim" data-t="get-sub">Each box shows what its command prints.</span></h2>
+    <h2><span data-t="get">Use cases</span></h2>
 
     <div class="get">
       <div>
-        <p class="q" data-t="q-1">What should never happen?</p>
-        <h3 data-t="get-1">Safe rules from the first minute</h3>
-        <p data-t="get-1-text">Installing the hook turns on a starting list. Deleting files, <code>sudo</code>, force pushes and wiping disks are refused.</p>
+        <p class="q" data-t="q-1">I don't want my agent to run dangerous commands.</p>
+        <h3 data-t="get-1">Block dangerous commands</h3>
+        <p data-t="get-1-text">Install the hook once. From then on, Sunriser blocks commands like <code>rm -rf</code>, <code>sudo</code> and <code>git push --force</code>. You don't have to write any rules.</p>
       </div>
       <div class="panel">
         <header><span>sunriser hook install</span></header>
@@ -83,9 +83,9 @@ git reset --hard*, kubectl delete *, terraform destroy*,
 
     <div class="get">
       <div>
-        <p class="q" data-t="q-2">What do you not know yet?</p>
-        <h3 data-t="get-2">It shows the risks you have not blocked yet</h3>
-        <p data-t="get-2-text">Sunriser spots risky commands that still run, and tells you how often. You choose which ones to block.</p>
+        <p class="q" data-t="q-2">I want to know which risky commands my agent still runs.</p>
+        <h3 data-t="get-2">Find risky commands that are still allowed</h3>
+        <p data-t="get-2-text">Run <code>sunriser status</code>. It lists the risky commands that no rule blocks, and how many times your agent ran each one. Then you decide which ones to block.</p>
       </div>
       <div class="panel">
         <header><span>sunriser status</span></header>
@@ -97,9 +97,9 @@ git reset --hard*, kubectl delete *, terraform destroy*,
 
     <div class="get">
       <div>
-        <p class="q" data-t="q-3">What happened while you were away?</p>
-        <h3 data-t="get-3">A record of every call</h3>
-        <p data-t="get-3-text">Each call is logged, allowed or blocked, with the agent that made it. So is each rule change, with who made it and why.</p>
+        <p class="q" data-t="q-3">I want to see what my agent did while I was away.</p>
+        <h3 data-t="get-3">Read the log of every command</h3>
+        <p data-t="get-3-text">Run <code>sunriser audit list</code>. You see every command, when it ran, which agent ran it, and whether it was allowed or blocked. You also see every rule change, who made it, and why.</p>
       </div>
       <div class="panel">
         <header><span>sunriser audit list</span></header>
@@ -112,9 +112,9 @@ git reset --hard*, kubectl delete *, terraform destroy*,
 
     <div class="get">
       <div>
-        <p class="q" data-t="q-4">Who guards the guard?</p>
-        <h3 data-t="get-4">Proof that nobody edited the record</h3>
-        <p data-t="get-4-text">Every line holds a hash of the line before. If anyone changes or deletes a line, <code>verify</code> shows it.</p>
+        <p class="q" data-t="q-4">I need to prove that nobody changed the log.</p>
+        <h3 data-t="get-4">Check that the log is complete</h3>
+        <p data-t="get-4-text">Run <code>sunriser audit verify</code>. It tells you if anyone changed or deleted a line. Every line is linked to the one before it, so any change shows up.</p>
       </div>
       <div class="panel">
         <header><span>sunriser audit verify</span></header>
@@ -127,7 +127,7 @@ git reset --hard*, kubectl delete *, terraform destroy*,
 
   <!-- 3. How to start -->
   <section id="start">
-    <h2><span data-t="start">Start in three steps</span><br><span class="dim" data-t="start-sub">Install it, guard your agent, then pick how strict to be.</span></h2>
+    <h2><span data-t="start">Set it up in three steps</span><br><span class="dim" data-t="start-sub">Install it, connect your agent, then choose a rule set.</span></h2>
   </section>
 
   <div class="setup">
@@ -145,8 +145,8 @@ git reset --hard*, kubectl delete *, terraform destroy*,
   <div class="setup">
     <div class="setup-copy">
       <span class="label">Step 2</span>
-      <h3 data-t="step2">Guard your agent</h3>
-      <p data-t="step2-text">Restart the agent afterwards. It works as before, and every call now goes through sunriser.</p>
+      <h3 data-t="step2">Connect your agent</h3>
+      <p data-t="step2-text">Restart your agent after this. It works the same as before, and Sunriser now checks every command.</p>
     </div>
     <div>
       <div class="tabs" role="tablist">
@@ -156,14 +156,14 @@ git reset --hard*, kubectl delete *, terraform destroy*,
       <div class="panel" data-panel="shell">
         <header><span>Claude Code or pi</span><button class="copy">Copy</button></header>
 <pre><code>sunriser hook install
-<s># <span data-t="step2-pi">The same for pi.</span></s>
+<s># <span data-t="step2-pi">For pi, add the agent name.</span></s>
 sunriser hook install --agent pi</code></pre>
       </div>
       <div class="panel" data-panel="mcp" hidden>
         <header><span>Claude Code, Cursor, Claude Desktop, Windsurf, VS Code</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="step2-mcp-1">Find the MCP servers your agents already use.</span></s>
+<pre><code><s># <span data-t="step2-mcp-1">List the MCP servers your agents already use.</span></s>
 sunriser mcp discover
-<s># <span data-t="step2-mcp-2">Put one behind sunriser.</span></s>
+<s># <span data-t="step2-mcp-2">Put Sunriser in front of one of them.</span></s>
 sunriser mcp adopt <b>github</b></code></pre>
       </div>
     </div>
@@ -172,16 +172,16 @@ sunriser mcp adopt <b>github</b></code></pre>
   <div class="setup">
     <div class="setup-copy">
       <span class="label">Step 3</span>
-      <h3 data-t="step3">Pick a preset</h3>
-      <p data-t="step3-text">A preset sets ready-made rules on an MCP server, from <code>open</code> to <code>strict</code>. Most people start with <code>balanced</code>: deleting, secrets and access changes are blocked. Shell commands already got their starting list in step 2.</p>
+      <h3 data-t="step3">Choose a preset</h3>
+      <p data-t="step3-text">A preset is a ready-made set of rules for an MCP server. They range from <code>open</code> to <code>strict</code>. Start with <code>balanced</code>, which blocks deleting, secrets, and access changes. Shell commands already got their starting rules in step 2.</p>
     </div>
     <div class="panel">
       <header><span>Terminal</span><button class="copy">Copy</button></header>
-<pre><code><s># <span data-t="step3-list">See the presets and what each one blocks.</span></s>
+<pre><code><s># <span data-t="step3-list">List the presets and what each one blocks.</span></s>
 sunriser preset list
-<s># <span data-t="step3-set">Start from balanced.</span></s>
+<s># <span data-t="step3-set">Use the balanced preset on this server.</span></s>
 sunriser preset set github <b>balanced</b>
-<s># <span data-t="step3-get">Check which tools each band covers on that server.</span></s>
+<s># <span data-t="step3-get">See what the preset allows and blocks on this server.</span></s>
 sunriser preset get github</code></pre>
     </div>
   </div>
@@ -190,20 +190,20 @@ sunriser preset get github</code></pre>
     <div class="setup-copy">
       <span class="label">Step 4 · Optional</span>
       <h3 data-t="step4">Add your own rules</h3>
-      <p data-t="step4-text">Block one more shell command by pattern, or one MCP tool by name. Your rules sit on top of the preset and stay when you change it. <code>--why</code> is optional. The agent reads it when it is blocked.</p>
+      <p data-t="step4-text">Block a shell command by pattern, or an MCP tool by name. Your rules are added on top of the preset, and they stay when you change the preset. <code>--why</code> is optional. The agent sees it when a command is blocked.</p>
     </div>
     <div class="panel">
       <header><span>Terminal</span><button class="copy">Copy</button></header>
 <pre><code>sunriser rule add bash 'gh pr merge*' --why 'merges need a human'
 sunriser rule add github merge_pull_request
-<s># <span data-t="step4-check">See what ran, what was blocked, and what is still risky.</span></s>
+<s># <span data-t="step4-check">Check what ran, what was blocked, and what is still risky.</span></s>
 sunriser status</code></pre>
     </div>
   </div>
 
   <!-- Honest limits, short -->
   <section class="note">
-    <p><span class="label" data-t="limits">Know the limits</span> <span data-t="limit-hook">Sunriser reads the text of a shell command. Tricks like <code>eval</code> or a script can slip past it. Treat it as a tripwire and a log, not a sandbox.</span></p>
+    <p><span class="label" data-t="limits">Limits</span> <span data-t="limit-hook">Sunriser reads the text of each shell command. A command hidden inside <code>eval</code> or a script can get past it. Use Sunriser to warn you and to keep a log. It is not a sandbox.</span></p>
   </section>
 
 </div>
@@ -213,7 +213,6 @@ sunriser status</code></pre>
   <div class="wrap">
     <blockquote class="kant">
       <p><span data-t="kant-1">Two things fill the mind with ever new and increasing admiration and awe:</span> <a href="/staryard/" data-t="kant-stars">the starry heavens above me</a> <span data-t="kant-and">and</span> <a href="/" data-t="kant-law">the moral law within me</a>.</p>
-      <cite data-t="kant-by">Immanuel Kant, 1788</cite>
     </blockquote>
     <p class="colophon"><span>sunriser.sh</span><span class="end" data-t="footer">Open source soon</span></p>
   </div>

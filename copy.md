@@ -14,110 +14,101 @@ Open http://localhost:8000. The pages in the repo may show older text. The build
 # Sunriser page: browser tab and search result
 
 ## title
-Sunriser: stop your AI agent before it does something risky
+Sunriser: track and block the commands your AI agent runs
 
 ## description
-Sunriser checks every shell command and MCP call your AI agent makes. Risky ones are blocked, the agent is told why, and every call is logged.
+Sunriser keeps a log of every shell command and MCP call your AI agent makes, and lets you allow or block each one.
 
 # 1. What it does
 
 ## epigraph (the thought above the headline)
 The unexamined command is not worth running.
 
-## epigraph-by
-after Socrates
-
 ## hero (fits 40)
-Stop your AI agent before it does something risky
+Track every command your AI agent runs
 
 ## hero-text
-Sunriser sits between your AI agent and your tools. It checks every shell command and MCP call before it runs. Risky ones are blocked, and the agent is told why. Every call is written to a log you can check.
+Sunriser keeps a log of every shell command and MCP call your AI agent makes. You can allow or block each one. It is for people who care about security and want to know what their agent has run.
 
 ## hero-works
 Works with Claude Code, Cursor, pi, Claude Desktop, Windsurf and VS Code.
 
 ## soon
-The source will be public soon.
+The source code will be public soon.
 
 # The painting beside the headline. A click on it turns the page to night or day.
 
 ## scene-credit
-After Claude Monet, *Impression, Sunrise*, 1872. Someone is already at work on the water.
+A pixel version of Claude Monet's *Impression, Sunrise* (1872).
 
 ## scene-set (shows by day)
-Click the painting to set the sun.
+Click it to switch the page to night.
 
 ## scene-rise (shows by night)
-Click the painting to raise the sun.
+Click it to switch the page to day.
 
 # The whole idea in one real run
 
 ## demo
-Here is what happens
-
-## demo-sub (fits 60)
-Real output. Nothing on this page is a mockup.
+How it works
 
 ## demo-1
-You say merges need a person.
+Add a rule: stop the agent from merging pull requests.
 
 ## demo-2
-Your agent works as usual. Sunriser checks each call.
+The agent works as usual until a command matches a Sunriser rule. Then the unwanted command is blocked.
 
 ## demo-3
-What the agent reads back. It stops and asks you.
+This is what the agent sees. It stops and tells you.
 
-# 2. What you get
+# 2. Use cases
 
 ## get
-What you get
+Use cases
 
-## get-sub (fits 60)
-Each box shows what its command prints.
-
-## q-1 (the question above it)
-What should never happen?
+## q-1 (what the user wants, in their own voice)
+I don't want my agent to run dangerous commands.
 
 ## get-1
-Safe rules from the first minute
+Block dangerous commands
 
 ## get-1-text
-Installing the hook turns on a starting list. Deleting files, `sudo`, force pushes and wiping disks are refused.
+Install the hook once. From then on, Sunriser blocks commands like `rm -rf`, `sudo` and `git push --force`. You don't have to write any rules.
 
 ## q-2
-What do you not know yet?
+I want to know which risky commands my agent still runs.
 
 ## get-2
-It shows the risks you have not blocked yet
+Find risky commands that are still allowed
 
 ## get-2-text
-Sunriser spots risky commands that still run, and tells you how often. You choose which ones to block.
+Run `sunriser status`. It lists the risky commands that no rule blocks, and how many times your agent ran each one. Then you decide which ones to block.
 
 ## q-3
-What happened while you were away?
+I want to see what my agent did while I was away.
 
 ## get-3
-A record of every call
+Read the log of every command
 
 ## get-3-text
-Each call is logged, allowed or blocked, with the agent that made it. So is each rule change, with who made it and why.
+Run `sunriser audit list`. You see every command, when it ran, which agent ran it, and whether it was allowed or blocked. You also see every rule change, who made it, and why.
 
 ## q-4
-Who guards the guard?
+I need to prove that nobody changed the log.
 
 ## get-4
-Proof that nobody edited the record
+Check that the log is complete
 
 ## get-4-text
-Every line holds a hash of the line before. If anyone changes or deletes a line, `verify` shows it.
+Run `sunriser audit verify`. It tells you if anyone changed or deleted a line. Every line is linked to the one before it, so any change shows up.
 
 # 3. How to start
 
 ## start
-Start in three steps
+Set it up in three steps
 
 ## start-sub (fits 60)
-Install it, guard your agent, then pick how strict to be.
+Install it, connect your agent, then choose a rule set.
 
 ## step1
 Install
@@ -126,107 +117,104 @@ Install
 You need Go 1.26 or newer.
 
 ## step2
-Guard your agent
+Connect your agent
 
 ## step2-text
-Restart the agent afterwards. It works as before, and every call now goes through sunriser.
+Restart your agent after this. It works the same as before, and Sunriser now checks every command.
 
 ## step2-pi
-The same for pi.
+For pi, add the agent name.
 
 ## step2-mcp-1
-Find the MCP servers your agents already use.
+List the MCP servers your agents already use.
 
 ## step2-mcp-2
-Put one behind sunriser.
+Put Sunriser in front of one of them.
 
 ## step3
-Pick a preset
+Choose a preset
 
 ## step3-text
-A preset sets ready-made rules on an MCP server, from `open` to `strict`. Most people start with `balanced`: deleting, secrets and access changes are blocked. Shell commands already got their starting list in step 2.
+A preset is a ready-made set of rules for an MCP server. They range from `open` to `strict`. Start with `balanced`, which blocks deleting, secrets, and access changes. Shell commands already got their starting rules in step 2.
 
 ## step3-list
-See the presets and what each one blocks.
+List the presets and what each one blocks.
 
 ## step3-set
-Start from balanced.
+Use the balanced preset on this server.
 
 ## step3-get
-Check which tools each band covers on that server.
+See what the preset allows and blocks on this server.
 
 ## step4
 Add your own rules
 
 ## step4-text
-Block one more shell command by pattern, or one MCP tool by name. Your rules sit on top of the preset and stay when you change it. `--why` is optional. The agent reads it when it is blocked.
+Block a shell command by pattern, or an MCP tool by name. Your rules are added on top of the preset, and they stay when you change the preset. `--why` is optional. The agent sees it when a command is blocked.
 
 ## step4-check
-See what ran, what was blocked, and what is still risky.
+Check what ran, what was blocked, and what is still risky.
 
-# Know the limits
+# Limits
 
 ## limits
-Know the limits
+Limits
 
 ## limit-hook
-Sunriser reads the text of a shell command. Tricks like `eval` or a script can slip past it. Treat it as a tripwire and a log, not a sandbox.
+Sunriser reads the text of each shell command. A command hidden inside `eval` or a script can get past it. Use Sunriser to warn you and to keep a log. It is not a sandbox.
 
 # Staryard page
 
 ## title-staryard
-Staryard: ship your apps on any Kubernetes cluster
+Staryard: deploy your apps to any Kubernetes cluster
 
 ## description-staryard
-PaaS solution for Kubernetes
+Staryard deploys your apps to your own Kubernetes cluster. You do not need a Dockerfile or YAML.
 
 ## staryard-epigraph (the thought above the headline)
 We are all in the gutter, but some of us are looking at the stars.
-
-## staryard-epigraph-by
-Oscar Wilde, 1892
 
 ## staryard-sub (fits 60)
 PaaS solution for Kubernetes
 
 ## staryard-deploy
-Ship your app to your Kubernetes cluster without a Dockerfile or YAML.
+Deploy your app to your Kubernetes cluster. You do not need a Dockerfile or YAML.
 
 ## staryard-scale
-Scale each process of your app.
+Choose how many copies of each process run.
 
 ## staryard-logs
-Monitor your app with logs and incidents.
+Read your app's logs and see its incidents.
 
 ## ns-step1-title
 Install the CLI
 
 ## ns-step1-note
-The installer opens with the first release.
+The installer will work once the first release is out.
 
 ## ns-step2-title
 Create a cluster in your cloud
 
 ## ns-step2-note
-DigitalOcean, AWS, GCP, Azure, Linode, Hetzner and more.
+Works with DigitalOcean, AWS, GCP, Azure, Linode, Hetzner and others.
 
 ## ns-cluster-1
-Create an API token in your DigitalOcean account first.
+First create an API token in your DigitalOcean account.
 
 ## ns-cluster-2
-Creates the cluster and installs staryard on it.
+This creates the cluster and installs Staryard on it.
 
 ## ns-step3-title
 Deploy your first app
 
 ## ns-deploy-1
-In any app folder with a Procfile. Detects the stack and writes the config.
+Run this in an app folder that has a Procfile. It detects the stack and writes the config.
 
 ## ns-deploy-2
-Builds your app and deploys it to the cluster you just made.
+This builds your app and deploys it to your new cluster.
 
 ## ns-deploy-3
-See it in the browser.
+Open the app in your browser.
 
 # Every page: bottom
 
@@ -241,9 +229,6 @@ and
 
 ## kant-law
 the moral law within me
-
-## kant-by
-Immanuel Kant, 1788
 
 ## footer
 Open source soon
