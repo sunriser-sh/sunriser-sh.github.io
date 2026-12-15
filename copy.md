@@ -25,7 +25,7 @@ Sunriser keeps a log of every shell command and MCP call your AI agent makes, an
 The unexamined command is not worth running.
 
 ## hero (fits 40)
-Track every command your AI agent runs
+Supervise AI agent commands
 
 ## hero-text
 Sunriser keeps a log of every shell command and MCP call your AI agent makes. You can allow or block each one. It is for people who care about security and want to know what their agent has run.
